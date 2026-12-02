@@ -35,7 +35,7 @@ const helpers:Helper[] = [
 const total = 3680
 const requestKey = "playground:jobpitch:demo-call-requests:v1"
 
-export function Shortlist({visible,findingId,audience="pilot"}:{visible:boolean;audience?:Audience;findingId?:string}) {
+export function Shortlist({visible,findingId,audience="pilot",onAudience}:{onAudience:(key:Audience)=>void;visible:boolean;audience?:Audience;findingId?:string}) {
   const finding=scanFinding(findingId)
   const [professionals,setProfessionals]=useState<MatchCard[]>([])
   const [company,setCompany]=useState("All")
@@ -47,10 +47,11 @@ export function Shortlist({visible,findingId,audience="pilot"}:{visible:boolean;
   const count=cohort.length
   const [phase,setPhase] = useState<"idle"|"loading"|"scan"|"done"|"error">("idle")
   const [checked,setChecked] = useState(0)
+  const [page,setPage]=useState(0)
   const [sample,setSample] = useState("")
   const [results,setResults] = useState<number[]>([])
   const [requests,setRequests] = useState<string[]>([])
-  const pool = useRef<{role:string; candidate?:number}[]>([])
+  const pool = useRef<{name:string;role:string; candidate?:number}[]>([])
   const cursor = useRef(0)
   const found = useRef<number[]>([])
   useEffect(()=>{
@@ -59,19 +60,20 @@ export function Shortlist({visible,findingId,audience="pilot"}:{visible:boolean;
     } catch { /* Requests can also be kept in memory. */ }
   },[])
   async function start() {
+    setPage(0)
     setPhase("loading")
     try {
       const [{default:contacts},{default:specialists}] = await Promise.all([import("@/lib/playground/sherlock-data/connections.json"),import("@/lib/playground/sherlock-data/specialists.json")])
       const candidates=industry?industryContacts(contacts):cohort
       if(industry)setProfessionals(candidates)
       const indices=new Map(candidates.map((person,i)=>[person.sourceId,i]))
-      const entries:{role:string;candidate?:number}[] = [...contacts,...specialists]
-        .slice(0,industry?total:total-candidates.length).map(row=>({role:row[2] || "Industry contact",candidate:indices.get(row[0])}))
+      const entries:{name:string;role:string;candidate?:number}[] = [...contacts,...specialists]
+        .slice(0,industry?total:total-candidates.length).map(row=>({name:row[1],role:row[2] || "Industry contact",candidate:indices.get(row[0])}))
       if(industry){
         // Include the three pilot fixtures that complete this demo directory.
-        for(const person of testers.slice(0,total-entries.length))entries.push({role:person[1]})
+        for(const person of testers.slice(0,total-entries.length))entries.push({name:person[0],role:person[1]})
       } else {
-        candidates.forEach((person,i)=>entries.splice(Math.floor((i+.5)*entries.length/candidates.length),0,{role:person.role,candidate:i}))
+        candidates.forEach((person,i)=>entries.splice(Math.floor((i+.5)*entries.length/candidates.length),0,{name:person.name,role:person.role,candidate:i}))
       }
       pool.current=entries
       cursor.current=0
@@ -107,25 +109,31 @@ export function Shortlist({visible,findingId,audience="pilot"}:{visible:boolean;
   }
   const scanning=phase==="scan"
   return <div className={css.paper}>
+    <div className={css.audienceSwitch} role="group" aria-label="Recruitment audience">{(Object.keys(audiences) as Audience[]).map(key=><button key={key} aria-pressed={!finding && key===audience} onClick={()=>onAudience(key)} disabled={!finding && key===audience}>{audiences[key].results}</button>)}</div>
     <div className={css.kicker}><MapPin size={14}/> {finding?"Sydney · Specialist search":copy.scope}</div>
     <h2>{finding?"Find "+specialties[finding.specialty]+".":copy.heading}</h2>
     <p className={css.lede}>{finding?finding.item.title:copy.detail}</p>
     <section className={css.machine} aria-label="Sherlock profile scanner">
       <div className={css.counter}><small>{phase==="done"?"Shortlist ready":scanning?"Checking profiles":"Sherlock network"}</small>
         <strong>{(scanning||phase==="done"?checked:total).toLocaleString("en-AU")}</strong>
-        <span>{scanning?"of 3,680 profiles":phase==="done"?"profiles checked":"demo profiles"}</span></div>
+        <span>{scanning?"of 3,680 profiles":phase==="done"?"profiles checked":"profiles in directory"}</span></div>
       <div className={css.press}><ScanPress capture={scanning && results.length ? String(results.length) : undefined} state={scanning && visible?"running":phase==="done"?"complete":"idle"}/></div>
       {scanning && <div className={css.liveMatches} aria-hidden="true"><span>Matched {results.length} / {count}</span><div>{results.slice(-10).map(i=><img key={i} src={"/playground/jobpitch/portraits/"+cohort[i].portrait+".webp"} width="24" height="24" alt=""/>)}</div></div>}
       <div className={css.machineFoot}>{scanning?<><span key={checked}>{sample || "Opening directory"}</span><b>{Math.floor(100*checked/total)}%</b></>:phase==="done"?<><span>{results.length} {industry?"CRM":"Sydney"} matches</span><button onClick={start}><RotateCcw size={13}/> Rescan</button></>:
         <><span>{phase==="error"?"Directory unavailable":phase==="loading"?"Opening directory…":finding?"Sydney · Specialist directory":copy.scope}</span><button disabled={phase==="loading"} onClick={start}>{finding?"Scan for specialists":"Run scan"} <ArrowRight size={14}/></button></>}</div>
       <div className={css.track}><i style={{width:(checked/total*100)+"%"}}/></div>
     </section>
-    {phase==="done" && <section className={css.matches}><header><h3>{finding?"Matched specialists":copy.results}</h3><small>{industry?"CRM entries · illustrative photos":"Demo profiles · illustrative portraits"}</small></header>
+    {scanning && <div className={css.scanFeed} aria-hidden="true"><div key={Math.floor(checked/192)}>{pool.current.slice(Math.max(0,Math.floor(checked/192)*192-5),Math.max(5,Math.floor(checked/192)*192)).map((record,i)=><div key={i}><span>{record.name}</span><small>{record.role}</small></div>)}</div></div>}
+    {phase==="done" && <details className={css.reviewed}><summary>Browse all {checked.toLocaleString("en-AU")} reviewed profiles</summary>
+      <ol start={page*25+1} key={page}>{pool.current.slice(page*25,page*25+25).map((row,i)=><li key={i}><b>{row.name}</b> · {row.role}</li>)}</ol>
+      <div><button disabled={page===0} onClick={()=>setPage(page-1)}>Previous</button> Page {page+1} of {Math.ceil(checked/25)} <button disabled={(page+1)*25>=checked} onClick={()=>setPage(page+1)}>Next</button></div>
+    </details>}
+    {phase==="done" && <section className={css.matches}><header><h3>{finding?"Matched specialists":copy.results}</h3></header>
       {industry && <div className={css.companyFilters} aria-label="Filter industry contacts">{["All","Canva","Mastercard","Deloitte","Marsh"].map(org=><button key={org} aria-pressed={company===org} onClick={()=>setCompany(org)}>{org}</button>)}</div>}
       <ol>{results.filter(i=>!industry || company==="All" || cohort[i].company?.includes(company)).map(i=>{const {name,role,detail}=cohort[i];const saved=requests.includes(name)
         return <li key={name}><img width="50" height="50" src={"/playground/jobpitch/portraits/"+cohort[i].portrait+".webp"} alt=""/>
         <div><strong>{name}</strong><span>{role}{industry?"":" · Sydney"}</span><small>{detail}</small>{cohort[i].link && <a href={cohort[i].link} target="_blank" rel="noreferrer">LinkedIn profile ↗</a>}</div>
         <button aria-label={(saved?"Cancel demo call request for ":"Request a call with ")+name} aria-pressed={saved} onClick={()=>request(name)}>{saved?<Check size={14}/>:<Phone size={14}/>} {saved?"Requested":"Request call"}</button></li>})}</ol>
-      <p role="status">{requests.length} call {requests.length===1?"request":"requests"} saved in this demo.</p></section>}
+      <p role="status">{requests.length} call {requests.length===1?"request":"requests"} saved in this session.</p></section>}
   </div>
 }

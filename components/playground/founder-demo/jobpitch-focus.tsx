@@ -89,6 +89,6 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
     </section>
     {visited.length>0 && <section hidden={!split} className={desk.work} aria-label="Research workspace">
       {visited.map(step=><div key={step} className={desk.canvas} hidden={step!==panel}>
-        {step==="Market"?<MarketBoard onScan={()=>send(prompts.Website)}/>:step==="Website"?<WebsiteBoard visible={!hidden && panel===step && mobile==="work"} onPeople={findHelp} onRecruit={key=>send(audiences[key].label)} onInspect={id=>{activeFinding.current=id}}/>:<Shortlist key={findingId || audience} audience={audience} findingId={findingId} visible={!hidden && panel===step && mobile==="work"}/>}
+        {step==="Market"?<MarketBoard onScan={()=>send(prompts.Website)}/>:step==="Website"?<WebsiteBoard visible={!hidden && panel===step && mobile==="work"} onPeople={findHelp} onRecruit={key=>send(audiences[key].label)} onInspect={id=>{activeFinding.current=id}}/>:<Shortlist key={findingId || audience} audience={audience} onAudience={key=>send(audiences[key].label)} findingId={findingId} visible={!hidden && panel===step && mobile==="work"}/>}
       </div>)}</section>}</div></section>
 }

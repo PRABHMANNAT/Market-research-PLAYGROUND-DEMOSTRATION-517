@@ -82,3 +82,15 @@
 .companyFilters button {padding:6px 9px;border-radius:6px;border:1px solid #c8d5c2;font-size:.75rem}
 .companyFilters button[aria-pressed=true] {background:#284331;color:white}
 .matches li a {font-size:.74rem;text-decoration:underline;color:#385739}
+
+.audienceSwitch {display:flex;flex-wrap:wrap;gap:4px;margin-bottom:16px;border-bottom:1px solid #cfd9cb}
+.audienceSwitch button {padding:8px 9px;font-size:.78rem;border-bottom:2px solid transparent}
+.audienceSwitch button[aria-pressed=true] {border-color:#466334;font-weight:650;color:#294333}
+.scanFeed,.reviewed {margin-top:10px;background:#f2f5ee;border-radius:8px;color:#354d40;padding:10px 14px}
+.scanFeed {height:105px;overflow:hidden}
+.scanFeed>div {animation:stream .255s linear both}
+.scanFeed>div>div {display:flex;justify-content:space-between;gap:10px;height:28px;font-size:.78rem;overflow:hidden}
+.scanFeed small {color:#566757}
+@keyframes stream {from{transform:translateY(0)}to{transform:translateY(-28px)}}
+.reviewed {font-size:.78rem}.reviewed summary {cursor:pointer;padding:4px}.reviewed ol {max-height:180px;overflow:auto;list-style:decimal;padding:4px 0 4px 36px}.reviewed li {padding:4px}.reviewed button {padding:6px 9px;text-decoration:underline}.reviewed button:disabled {opacity:.45}
+@media(prefers-reduced-motion:reduce){.scanFeed>div {animation:none}}
