@@ -69,3 +69,9 @@
 .liveMatches img {object-fit:cover;border:2px solid #243e31;border-radius:50%;animation:appear .25s ease-out both}
 .liveMatches img+img {margin-left:-5px}
 @media(prefers-reduced-motion:reduce){.liveMatches img {animation:none}}
+
+.scanSetup {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:18px;border:1px solid #cfdbca;border-radius:12px;background:#fff}
+.scanSetup>div {flex:1;min-width:150px}.scanSetup small {display:block;color:#516356;font-size:.76rem;margin-top:4px}
+.scanSetup button {display:inline-flex;align-items:center;gap:8px;background:#d6ebaa;border:1px solid #bacd9c;border-radius:7px;padding:9px 13px;font-weight:600;font-size:.8rem}
+.findingLinks {display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}.findingLinks a {display:inline-flex;align-items:center;gap:4px;color:#475f40;font-size:.72rem;text-decoration:underline}
+.issues .actions {margin:10px 16px 14px}.handoff {font-size:.75rem;color:#556b54;margin-top:6px}

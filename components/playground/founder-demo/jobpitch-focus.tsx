@@ -4,18 +4,19 @@ import dynamic from "next/dynamic"
 import { useEffect, useRef, useState, type ReactNode } from "react"
 import { ArrowRight, ArrowUp, ChartNoAxesColumn, ChevronRight, Compass, MessageSquare, PanelsTopLeft, RotateCcw, Telescope } from "lucide-react"
 import { Competitors, MarketBoard, WebsiteBoard } from "./jobpitch-focus-evidence"
+import { scanFinding, specialties } from "./jobpitch-scan-findings"
 import desk from "./jobpitch-desk.module.css"
 import css from "./jobpitch-focus.module.css"
 
 const Shortlist = dynamic(()=>import("./jobpitch-shortlist").then(m=>m.Shortlist))
 const steps = ["Competitors","Market","Website","People"] as const
 type Step = typeof steps[number]
-type Turn = {text:string;step:Step|null;edge:boolean}
+type Turn = {text:string;step:Step|null;edge:boolean;findingId?:string}
 const questions=["Who competes with JobPitch?","Where do competitors have an edge?"]
-const prompts:Record<Step,string>={Competitors:questions[0],Market:"Run market research",Website:"Scan the website",People:"Find pilot testers"}
-const responses:Record<Step,string>={Competitors:"Three alternatives applicants can try today.",Market:"Compare the existing offers and explore JobPitch’s proposed rehearsal.",Website:"Follow the captured pages from the paid offer to the terms and signup.",People:"Screen the Sydney cohort, then choose who to call."}
+const prompts:Record<Step,string>={Competitors:questions[0],Market:"Run market research",Website:"Review my website",People:"Find pilot testers"}
+const responses:Record<Step,string>={Competitors:"Three alternatives applicants can try today.",Market:"Compare the existing offers and explore JobPitch’s proposed rehearsal.",Website:"Start the scan to inspect JobPitch’s public privacy, pricing and signup pages.",People:"Screen the Sydney cohort, then choose who to call."}
 function intent(text:string):Step|null{
-  if(/testers?|people|participants?|recruit|find.*person|shortlist|request.*call/i.test(text))return "People"
+  if(/testers?|people|participants?|recruit|find.*(?:person|help|fix|specialist|reviewer|designer|engineer)|shortlist|request.*call/i.test(text))return "People"
   if(/website|scan|audit|critical|issues?/i.test(text))return "Website"
   if(/market research|report|research|market analys/i.test(text))return "Market"
   if(/compet|edge|advantage|alternative|benefit/i.test(text))return "Competitors"
@@ -25,8 +26,10 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
   const [turns,setTurns]=useState<Turn[]>([])
   const [panel,setPanel]=useState<Step>("Competitors")
   const [mobile,setMobile]=useState<"chat"|"work">("chat")
+  const [findingId,setFindingId]=useState<string>()
   const [draft,setDraft]=useState("")
   const [ready,setReady]=useState(false)
+  const activeFinding=useRef("coach-sharing")
   const log=useRef<HTMLDivElement>(null)
   const last=turns.findLast(turn=>turn.step)?.step || "Competitors"
   const next=steps[Math.min(steps.indexOf(last)+1,3)]
@@ -39,21 +42,29 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
       if(Array.isArray(saved?.turns)){
         const valid:Turn[]=saved.turns.filter((t:Turn)=>t && typeof t.text==="string" && (t.step===null || steps.includes(t.step)))
         setTurns(valid)
+        setFindingId(scanFinding(saved.findingId)?.item.id)
         if(valid.some(t=>t.step===saved.panel) && steps.includes(saved.panel)){setPanel(saved.panel);setMobile(saved.panel==="Competitors"?"chat":"work")}
       }
     }catch{} finally {setReady(true)}
   },[])
-  useEffect(()=>{if(ready)try{sessionStorage.setItem(sessionKey,JSON.stringify({turns,panel}))}catch{}},[turns,panel,ready])
+  useEffect(()=>{if(ready)try{sessionStorage.setItem(sessionKey,JSON.stringify({turns,panel,findingId}))}catch{}},[turns,panel,findingId,ready])
   useEffect(()=>{if(log.current)log.current.scrollTop=log.current.scrollHeight},[turns,mobile,hidden])
-  function send(text:string){
+  function send(text:string,issueId?:string){
     if(!text.trim())return
     const step=intent(text)
-    setTurns(current=>[...current,{step,text:text.trim(),edge:/edge|advantage|benefit/i.test(text)}])
+    const asksForHelp = /help|fix|reviewer|specialist|designer|engineer/i.test(text)
+    const match = step==="People" ? scanFinding(issueId || (last==="Website" && asksForHelp ? activeFinding.current : undefined)) : undefined
+    if(step==="People")setFindingId(match?.item.id)
+    setTurns(current=>[...current,{step,text:text.trim(),findingId:match?.item.id,edge:/edge|advantage|benefit/i.test(text)}])
     setDraft("")
     if(step){setPanel(step);setMobile(step==="Competitors"?"chat":"work")}
   }
-  function open(step:Step){setPanel(step);setMobile(step==="Competitors"?"chat":"work")}
-  function reset(){setTurns([]);setDraft("");open("Competitors")}
+  function findHelp(id:string){
+    const finding=scanFinding(id)
+    if(finding)send("Find "+specialties[finding.specialty]+" for this finding",id)
+  }
+  function open(step:Step,id?:string){if(step==="People")setFindingId(id);setPanel(step);setMobile(step==="Competitors"?"chat":"work")}
+  function reset(){setTurns([]);setDraft("");setFindingId(undefined);open("Competitors")}
   return <section className={desk.desk} hidden={hidden} data-split={split||undefined} data-view={mobile}>
     <header className={desk.head}><div className={desk.identity}><span><Telescope size={20}/></span><h1>Sherlock<span>.</span></h1></div>
       <div className={desk.headActions}>{turns.length>0 && <button onClick={reset} aria-label="New chat"><RotateCcw size={14}/></button>}<button onClick={onFull}>Full workspace <ArrowRight size={14}/></button></div></header>
@@ -62,19 +73,19 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
       {!turns.length?<div className={desk.welcome}><div className={desk.welcomeInner}>{optic}<h2>Who’s competing<br/>with JobPitch?</h2>
         <div className={desk.starters}>{questions.map((q,i)=><button key={q} onClick={()=>send(q)}><span>{i?<ChartNoAxesColumn size={18}/>:<Compass size={18}/>}</span><b>{q}</b><ChevronRight size={14}/></button>)}</div></div></div>:
       <div ref={log} role="log" aria-label="Conversation" className={desk.transcript}>{turns.map((turn,i)=><div key={i} className={desk.turn}><p className={desk.bubble}>{turn.text}</p>
-        <div className={desk.speaker}><Telescope size={15}/> Sherlock</div><p>{turn.edge && turn.step==="Competitors"?"Each has a different reason to buy.":turn.step?responses[turn.step]:"Ask about competitors, the market, the website or pilot testers."}</p>
+        <div className={desk.speaker}><Telescope size={15}/> Sherlock</div><p>{turn.edge && turn.step==="Competitors"?"Each has a different reason to buy.":turn.findingId && scanFinding(turn.findingId)?"Search the demo network for help with this finding: "+scanFinding(turn.findingId)!.item.title+".":turn.step?responses[turn.step]:"Ask about competitors, the market, the website or pilot testers."}</p>
         {turn.step==="Competitors" && <><Competitors edge={turn.edge}/>{turn.edge && <p className={css.edge}>JobPitch’s opening: practise the exact claim an employer has already read.</p>}</>}
-        {turn.step && turn.step!=="Competitors" && <button className={desk.artifact} onClick={()=>open(turn.step!)}>Open {turn.step.toLowerCase()} <ArrowRight size={13}/></button>}
+        {turn.step && turn.step!=="Competitors" && <button className={desk.artifact} onClick={()=>open(turn.step!,turn.findingId)}>Open {turn.step.toLowerCase()} <ArrowRight size={13}/></button>}
       </div>)}</div>}
       <div className={desk.composerWrap}>
         {turns.length>0 && <div className={css.suggestions}>{last==="Competitors" && !turns.some(t=>t.edge) && <button onClick={()=>send(questions[1])}>Where’s their edge?</button>}
-          {last!=="People" && <button onClick={()=>send(prompts[next])}>{prompts[next]} <ArrowRight size={13}/></button>}</div>}
+          {last!=="People" && last!=="Website" && <button onClick={()=>send(prompts[next])}>{prompts[next]} <ArrowRight size={13}/></button>}</div>}
         <form className={css.input} onSubmit={e=>{e.preventDefault();send(draft)}}><input aria-label="Message Sherlock" placeholder="Ask about JobPitch…" value={draft} onChange={e=>setDraft(e.target.value)}
-          onKeyDown={e=>{if(e.key==="Tab"&&!e.shiftKey&&!draft){e.preventDefault();setDraft(turns.length?prompts[next]:questions[0])}}}/>
+          onKeyDown={e=>{if(e.key==="Tab"&&!e.shiftKey&&!draft){e.preventDefault();setDraft(turns.length?(last==="Website"?"Find people to help with this finding":prompts[next]):questions[0])}}}/>
           <button aria-label="Send message" disabled={!draft.trim()}><ArrowUp size={16}/></button></form></div>
     </section>
-    {visited.length>0 && <section hidden={!split} className={desk.work} aria-label="Research workspace"><header className={desk.workHead}><nav className={desk.dockTabs} aria-label="Research steps">{visited.map(step=><button key={step} aria-pressed={panel===step} onClick={()=>open(step)}>{step}</button>)}</nav><button aria-label="Back to conversation" onClick={()=>open("Competitors")}><MessageSquare size={15}/></button></header>
+    {visited.length>0 && <section hidden={!split} className={desk.work} aria-label="Research workspace">
       {visited.map(step=><div key={step} className={desk.canvas} hidden={step!==panel}>
-        {step==="Market"?<MarketBoard onScan={()=>send(prompts.Website)}/>:step==="Website"?<WebsiteBoard visible={!hidden && panel===step && mobile==="work"} onPeople={()=>send(prompts.People)}/>:<Shortlist visible={!hidden && panel===step && mobile==="work"}/>}
+        {step==="Market"?<MarketBoard onScan={()=>send(prompts.Website)}/>:step==="Website"?<WebsiteBoard visible={!hidden && panel===step && mobile==="work"} onPeople={findHelp} onInspect={id=>{activeFinding.current=id}}/>:<Shortlist key={findingId || "pilot"} findingId={findingId} visible={!hidden && panel===step && mobile==="work"}/>}
       </div>)}</section>}</div></section>
 }
