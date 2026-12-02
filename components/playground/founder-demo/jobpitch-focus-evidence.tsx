@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { ArrowDownToLine, ArrowRight, ArrowUpRight, Check, ClipboardCheck, FileText, Flag, GitBranch, ListChecks, MessagesSquare, Monitor, MousePointer2, Pause, Play } from "lucide-react"
 import { alternatives, auditDate, sources } from "@/lib/playground/jobpitch-research"
 import { downloadResearch } from "@/lib/playground/jobpitch-report"
+import { audiences, type Audience } from "./jobpitch-audiences"
 import { scanFindings, specialties } from "./jobpitch-scan-findings"
 import { cameraStyle } from "./jobpitch-browser"
 import review from "./jobpitch-research.module.css"
@@ -39,7 +40,7 @@ export function MarketBoard({onScan}:{onScan:()=>void}){
   </div>
 }
 
-export function WebsiteBoard({visible,onPeople,onInspect}:{visible:boolean;onPeople:(id:string)=>void;onInspect:(id:string)=>void}){
+export function WebsiteBoard({visible,onPeople,onInspect,onRecruit}:{onRecruit:(audience:Audience)=>void;visible:boolean;onPeople:(id:string)=>void;onInspect:(id:string)=>void}){
   const [started,setStarted]=useState(false)
   const [cursor,setCursor]=useState(0)
   const [playing,setPlaying]=useState(false)
@@ -69,6 +70,9 @@ export function WebsiteBoard({visible,onPeople,onInspect}:{visible:boolean;onPeo
       </div>
       <div className={css.flag} key={issue.id}><Flag size={15}/><span><small>{issue.id==="coach-sharing"?"Privacy review":issue.priority}</small><b>{issue.title}</b></span></div>
     </section>
+    {seen===scanFindings.length && <section className={css.recruitBox}><h3>Who would you like to speak with?</h3>
+      <div className={css.actions}>{(Object.keys(audiences) as Audience[]).map(key=><button key={key} onClick={()=>onRecruit(key)}>{audiences[key].label} <ArrowRight size={14}/></button>)}</div>
+    </section>}
     <h3 className={css.subhead}><ListChecks size={16}/> Findings <small>{seen} / {scanFindings.length}</small></h3>
     <div className={css.issues}>{scanFindings.slice(0,seen).map(({item,specialty},i)=><details key={item.id} onToggle={e=>{if(e.currentTarget.open)inspect(i)}}>
       <summary><i data-critical={item.priority==="Before payment"}/>{item.title}<ArrowRight size={13}/></summary>

@@ -75,3 +75,10 @@
 .scanSetup button {display:inline-flex;align-items:center;gap:8px;background:#d6ebaa;border:1px solid #bacd9c;border-radius:7px;padding:9px 13px;font-weight:600;font-size:.8rem}
 .findingLinks {display:flex;flex-wrap:wrap;gap:8px;padding:0 16px}.findingLinks a {display:inline-flex;align-items:center;gap:4px;color:#475f40;font-size:.72rem;text-decoration:underline}
 .issues .actions {margin:10px 16px 14px}.handoff {font-size:.75rem;color:#556b54;margin-top:6px}
+
+.recruitBox {padding:16px;margin:16px 0;border:1px solid #cbd6c3;border-radius:10px;background:#f3f6ec}
+.recruitBox h3 {font:630 1.08rem var(--display-face)}.recruitBox .actions {margin-top:10px}
+.companyFilters {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.companyFilters button {padding:6px 9px;border-radius:6px;border:1px solid #c8d5c2;font-size:.75rem}
+.companyFilters button[aria-pressed=true] {background:#284331;color:white}
+.matches li a {font-size:.74rem;text-decoration:underline;color:#385739}
