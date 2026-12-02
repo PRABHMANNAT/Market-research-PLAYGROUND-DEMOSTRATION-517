@@ -1,0 +1,185 @@
+.overview {
+  --heading: "Playground Bricolage", var(--font-inter), sans-serif;
+  --inset: clamp(16px, 1.6vw, 26px);
+  display: grid;
+  gap: 20px;
+  min-width: 0;
+}
+.hero, .context, .head, .more, .edit, .create, .calendarFoot, .calendarFoot > *, .switcher, .switcher button, .agendaTitle, .monthNav {
+  display: flex;
+  align-items: center;
+}
+.hero, .head, .calendarFoot, .agendaTitle { justify-content: space-between; gap: 12px; }
+.hero { padding-block: 4px; }
+.hero h1 {
+  font: 710 clamp(2.45rem, 4vw, 3.6rem)/.98 var(--heading);
+  letter-spacing: -.065em;
+}
+.hero h1 span { color: var(--accent); }
+.context { flex-wrap: wrap; gap: 8px; color: var(--muted); font-size: .8125rem; margin-top: 10px; }
+.context strong { color: var(--ink); font-weight: 550; }
+.context > span { color: var(--control); }
+.date { min-height: 18px; }
+.create, .edit, .more, .calendarFoot a { gap: 6px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
+.create { padding: 0 14px; min-height: 42px; background: var(--lime); color: #263119; border: 1px solid #28301e14; border-radius: 9px; }
+.create:hover { background: #c9e77b; }
+.create, .edit, .switcher button, .monthNav button, .agendaTitle button, .days button { cursor: pointer; }
+.stats { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.stat {
+  --stock: #e4efb7;
+  --stamp-paper: var(--stock);
+  --print: #62732b;
+  position: relative; display: grid; align-content: start; height: 100%; gap: 6px;
+  padding: 14px 16px; border: 1px solid #29302012; border-radius: 12px;
+  color: #22281f; background: var(--stock); isolation: isolate;
+}
+.stat[data-print="reach"] { --stock: #e8e6f1; --print: #706a89; }
+.stat[data-print="interest"] { --stock: #deece4; --print: #467258; }
+.stat[data-print="pilot"] { --stock: #f5e6da; --print: #8d644a; }
+.statName { display: flex; align-items: center; justify-content: space-between; gap: 4px; font-size: .813rem; font-weight: 600; }
+.statName svg { flex: none; opacity: .62; }
+.stat strong { width: max-content; max-width: 100%; margin-block: 2px 0; font: 620 clamp(1.9rem,2.7vw,2.6rem)/1 var(--heading); letter-spacing: -.065em; font-variant-numeric: tabular-nums; }
+.stat small { color: #4b5145; font-size: .72rem; }
+.statPrint { align-self: end; position: absolute; right: 13px; bottom: 16px; width: clamp(34px,3.8vw,58px); height: auto; aspect-ratio: 1; color: var(--print); }
+.stat strong, .stat small { padding-right: clamp(32px,3.6vw,56px); }
+.stat:hover { border-color: var(--print); }
+.grid { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap: 16px; align-items: stretch; }
+.card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 2px 5px #252b1d05; }
+.head { min-height: 60px; padding: 12px var(--inset); }
+.head h2 { color: var(--ink); font: 660 clamp(1.18rem,1.5vw,1.44rem)/1.12 var(--heading); letter-spacing: -.05em; }
+.edit, .more { color: var(--muted); min-height: 32px; border-radius: 5px; }
+.edit:hover, .more:hover, .calendarFoot a:hover, .agendaTitle button:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.projectSelect { min-width: 0; max-width: 36%; margin-left: auto; padding: 5px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface); color: var(--ink); font-size: .75rem; }
+.cover {
+  display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.95fr); align-items: center;
+  flex: 1; isolation: isolate; position: relative; min-height: 170px;
+  margin: 0 var(--inset); background: #344d40; border-radius: 10px; overflow: hidden; color: #fcfae9;
+}
+.cover::before { position: absolute; inset: 0 0 0 56%; background-image: radial-gradient(#d3ddb42c .85px,transparent .9px); background-size: 10px 10px; content: ""; z-index: -1; }
+.cover[data-hiring] { background:#39394f; }
+.coverText { padding: 18px 0 20px 20px; min-width: 0; z-index: 1; }
+.coverText span { display: inline-flex; align-items: center; gap: 6px; color: #d8e8bb; font-size: .72rem; font-weight: 550; }
+.coverText h3 { margin: 8px 0; font: 610 clamp(1.45rem,2vw,2.1rem)/1.03 var(--heading); letter-spacing: -.05em; color: inherit; overflow-wrap: anywhere; }
+.coverText p { margin: 0; font-size: .79rem; line-height: 1.48; color: #e6eddf; overflow-wrap: anywhere; }
+.kit { width: 100%; height: auto; aspect-ratio: 320/228; max-height: 212px; object-fit: contain; }
+.shortcuts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); padding: 8px var(--inset); gap: 8px; }
+.shortcuts a { display: flex; gap: 8px; align-items: center; min-height: 44px; line-height: 1.3; color: var(--ink); border-radius: 6px; font-size: .78rem; font-weight: 600; }
+.shortcuts a > svg { color: var(--muted); flex: none; }
+.shortcuts a:hover { background: var(--subtle); }
+.toolIcon, .recordIcon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: var(--tint); color: var(--accent); }
+.shortcuts a:nth-child(2) .toolIcon { color: #735b36; background: #f5ecd8; }
+.switcher { flex: none; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); }
+.switcher button { gap: 4px; min-height: 28px; padding: 2px 8px; border-radius: 5px; font-size: .72rem; font-weight: 550; color: var(--muted); }
+.switcher [aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px #161b151c; }
+.agenda, .month { padding: 0 var(--inset) 10px; }
+.agendaTitle, .monthNav { min-height: 30px; }
+.agendaTitle h3, .monthNav h3 { font-weight: 600; font-size: .813rem; color: var(--ink); }
+.agendaTitle button, .monthNav button { font-size: .73rem; color: var(--accent); }
+.meetings { overflow-y: auto; max-height: 250px; scrollbar-width: thin; }
+.meetingDate { font: 500 .68rem/1.2 var(--font-inter),sans-serif; color: var(--muted); padding: 8px 0; border-bottom: 1px solid var(--line); }
+.meetings a { display: grid; align-items: center; gap: 8px; grid-template-columns: 44px minmax(0,1fr) 32px 14px; padding: 10px 0; min-height: 52px; border-radius: 4px; }
+.meetings a:hover { background: var(--subtle); }
+.meetings a:focus-visible { outline-offset: -2px; }
+.meetings li + li a { border-top: 1px solid var(--line); }
+.meetings time { align-self: start; padding-top: 2px; font: 500 .73rem/1.4 var(--font-jetbrains-mono),monospace; color: var(--accent); font-variant-numeric: tabular-nums; }
+.meetings strong, .news strong { display: block; color: var(--ink); font-size: .875rem; font-weight: 620; line-height: 1.35; }
+.meetings small, .news small, .feedback small { display: block; margin-top: 3px; color: var(--muted); font-size: .72rem; line-height: 1.45; }
+.meetings a > svg, .news a > svg:last-of-type { color: var(--muted); }
+.noMeetings { padding: 22px 0; font-size: .875rem; color: var(--muted); }
+.calendarFoot { margin-top: auto; padding: 9px var(--inset); border-top: 1px solid var(--line); }
+.calendarFoot > span { gap: 6px; font-size: .73rem; color: var(--muted); }
+.calendarFoot a { min-height: 32px; color: var(--accent); }
+.monthNav { gap: 6px; }
+.monthNav h3 { margin-right: auto; }
+.monthNav button { display: grid; place-items: center; padding: 4px 6px; min-width: 28px; min-height: 28px; border-radius: 6px; }
+.monthNav button:hover, .days button:hover { background: var(--tint); }
+.days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); justify-items: center; gap: 2px; }
+.days > span { padding-block: 4px; color: var(--muted); font-size: .65rem; }
+.days button { position: relative; min-width: 28px; min-height: 28px; font-size: .75rem; font-variant-numeric: tabular-nums; border-radius: 6px; }
+.days [data-outside="true"] { color: var(--muted); }
+.days [aria-pressed="true"] { background: var(--lime); color: #24351c; }
+.days [data-events="true"]::after { content: ""; position: absolute; bottom: 2px; left: calc(50% - 2px); border-radius: 50%; width: 4px; height: 4px; background: currentColor; }
+.feedback, .news { padding: 0 var(--inset) 8px; }
+.feedback li + li, .news li + li { border-top: 1px solid var(--line); }
+.feedback a, .news a { display: grid; align-items: start; gap: 12px; padding: 12px 0; color: var(--ink); }
+.feedback a { grid-template-columns: 30px minmax(0,1fr); }
+.recordIcon { width: 30px; height: 30px; color: #715629; background: #f4ead2; }
+.feedback li:nth-child(even) .recordIcon { color: #536f6c; background: #e2eeea; }
+.byline { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px; color: var(--muted); font-size: .7rem; }
+.feedback p { margin-top: 4px; font: 560 clamp(.96rem,1.2vw,1.1rem)/1.32 var(--heading); letter-spacing: -.018em; overflow-wrap: anywhere; }
+.feedback small { margin-top: 4px; }
+.news a { align-items: center; grid-template-columns: 55px minmax(0,1fr) 15px; gap: 10px; }
+.newsPrint { width: 55px; height: 44px; border-radius: 6px; overflow: hidden; }
+.news a:hover strong, .feedback a:hover p { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.empty { padding: 0 var(--inset) var(--inset); }
+.news time { white-space: nowrap; }
+:global(.dark) .stat { --stock: #343e28; --print: #c1cd94; border-color: #525c45; color: #f0f2e9; }
+:global(.dark) .stat[data-print="reach"] { --stock: #383441; --print: #c6bad6; border-color: #554f60; }
+:global(.dark) .stat[data-print="interest"] { --stock: #293c32; --print: #9cc5ac; border-color: #44594c; }
+:global(.dark) .stat[data-print="pilot"] { --stock: #40362e; --print: #d7b393; border-color: #5b4e42; }
+:global(.dark) .stat small { color: #d4d7cb; }
+@media (prefers-reduced-motion: no-preference) {
+  .stat, .statPrint, .kit, .create { transition: transform .18s ease, border-color .18s ease; }
+  .stat:hover { transform: translateY(-2px); }
+  .stat:hover .statPrint { transform: translateY(-2px) rotate(-4deg); }
+  .cover:hover .kit { transform: scale(1.025); }
+  .create:active { transform: translateY(1px); }
+}
+@media (max-width: 1100px) {
+  .stat { padding-inline: 12px; }
+  .statPrint { width: 34px; right: 10px; }
+  .stat small { padding-right: 28px; }
+  .shortcuts { gap: 4px; }
+  .shortcuts a { gap: 5px; }
+  .shortcuts a > svg { display: none; }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .cover { grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+  .cover[data-hiring] { background:#39394f; }
+.coverText { padding: 16px 0 16px 14px; }
+  .statPrint { width: 29px; bottom: 34px; }
+  .stat small { padding-right: 0; }
+  .meetings a { grid-template-columns: 38px minmax(0,1fr) 28px; }
+  .meetings a > svg { display: none; }
+  .switcher button { padding: 2px 6px; }
+  .switcher svg { display: none; }
+  .head { gap: 8px; }
+}
+@media (max-width: 760px) {
+  .grid { grid-template-columns: minmax(0,1fr); }
+  .stats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .statPrint { bottom: 14px; width: 40px; }
+  .stat small { padding-right: 40px; }
+  .cover { grid-template-columns: minmax(0,1.1fr) minmax(0,1fr); }
+  .meetings a { grid-template-columns: 44px minmax(0,1fr) 32px 14px; }
+  .meetings a > svg, .switcher svg { display: block; }
+  .shortcuts a { gap: 8px; }
+  .overview { gap: 16px; }
+  .edit, .more, .agendaTitle button, .monthNav button, .switcher button, .calendarFoot a { min-height: 36px; }
+}
+@media (max-width: 480px) {
+  .stats { gap: 8px; }
+  .stat { padding: 12px; }
+  .statPrint { bottom: 31px; width: 32px; }
+  .stat small { padding-right: 0; }
+  .hero { align-items: center; }
+  .context { display: grid; gap: 2px; font-size: .74rem; }
+  .context > span { display: none; }
+  .coverText h3 { font-size: 1.5rem; }
+  .cover { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+  .kit { width: 116%; max-width: none; margin-left: -7%; }
+  .shortcuts a { gap: 5px; }
+  .days button { min-height: 36px; width: 100%; }
+  .switcher button { min-height: 32px; }
+}
+@media (max-width: 365px) {
+  .context { display: grid; } .context > span { display: none; }
+  .head { flex-wrap: wrap; }
+  .cover[data-hiring] { background:#39394f; }
+.coverText { padding-left: 12px; }
+  .cover { grid-template-columns: minmax(0,1.5fr) minmax(0,1fr); }
+  .toolIcon { width: 24px; height: 24px; }
+  .shortcuts a { font-size: .72rem; }
+  .statName { font-size: .75rem; }
+}

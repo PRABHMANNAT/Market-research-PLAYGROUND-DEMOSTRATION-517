@@ -1,0 +1,29 @@
+.desk {display:grid;grid-template-columns:minmax(215px,.7fr) minmax(0,1.4fr);background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-block:18px;}
+.index,.sheet {padding:clamp(16px,2.2vw,32px);min-width:0;}
+.index {border-right:1px solid var(--line);}
+.index h2,.sheet h2 {font-family:"Playground Bricolage",sans-serif;font-weight:650;letter-spacing:-.045em;line-height:1.1;}
+.index h2 {font-size:1.25rem;}
+.search {display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:8px;min-height:42px;margin:16px 0 8px;padding:0 10px;color:var(--muted);}
+.search input {width:100%;min-width:0;background:transparent;font-size:.83rem;}
+.index > button {display:flex;width:100%;justify-content:space-between;align-items:center;text-align:left;border-bottom:1px solid var(--line);padding:14px 10px;cursor:pointer;}
+.index > button[aria-pressed=true] {background:var(--tint);box-shadow:inset 3px 0 var(--accent);}
+.index strong,.index small {display:block;}
+.desk small {font-size:.8rem;color:var(--muted);}
+.sheet {display:grid;justify-items:start;align-content:start;gap:10px;}
+.sheet header {width:100%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:6px;}
+.sheet h2 {font-size:2rem;margin-top:4px;}
+.sheet h3 {font-size:.83rem;font-weight:650;}
+.sheet p {font-size:1rem;line-height:1.5;max-width:62ch;}
+.sheet a,.action {display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:.82rem;color:var(--accent);}
+.question {background:var(--tint);padding:16px 18px;border-radius:8px;width:100%;margin-top:10px;}
+.question h3 {margin-bottom:4px;}
+.sheet .action {min-height:40px;cursor:pointer;}
+.desk :is(button,a,input):focus-visible {outline:2px solid var(--accent);outline-offset:2px;}
+@media(max-width:700px){.desk{grid-template-columns:1fr;}.index{border-right:0;border-bottom:1px solid var(--line);}}
+
+.compare {padding-block:6px;color:var(--accent);font-size:.82rem;font-weight:600;cursor:pointer;text-decoration:underline;text-underline-offset:3px;}
+.comparison {display:grid;width:100%;border-top:1px solid var(--line);}
+.comparison div {display:grid;grid-template-columns:minmax(68px,.3fr) 1fr;gap:12px;padding-block:10px;border-bottom:1px solid var(--line);font-size:.82rem;line-height:1.5;}
+.comparison dt {font-weight:650;}
+.mobileCompany {display:none;}
+@media(max-width:700px){.index > button{display:none;}.mobileCompany{display:grid;gap:4px;font-size:.8rem;color:var(--muted);}.mobileCompany select{padding:8px;min-height:40px;background:var(--surface);border:1px solid var(--line);border-radius:7px;color:var(--ink);}}

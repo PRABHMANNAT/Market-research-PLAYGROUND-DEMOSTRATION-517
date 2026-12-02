@@ -1,0 +1,228 @@
+.overview, .details { display: grid; gap: 16px; }
+.overview { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+.details { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 16px; }
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 12px -12px #26372f8c;
+  scroll-margin-top: 80px;
+}
+
+.panelHeading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%; padding-bottom: 14px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--subtle);
+  color: var(--ink);
+}
+
+.panelIcon svg { width: 18px; height: 18px; stroke-width: 1.8; }
+.panelHeading h2 { font-size: 1.125rem; font-weight: 680; line-height: 1.24; }
+.panelHeading p { color: var(--muted); margin-top: 2px; font-size: .8125rem; }
+.project { width: 100%; padding: 12px; background: var(--subtle); border-radius: 12px; }
+.projectMeta { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: .75rem; font-weight: 620; }
+.projectMeta span { width: 6px; height: 6px; flex: none; border-radius: 50%; background: currentColor; }
+.project h3 { margin-block: 8px 4px; }
+.project p, .panelCopy { font-size: .875rem; }
+
+.primary,
+.textAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  max-width: 100%;
+  font-size: .875rem;
+  font-weight: 630;
+  cursor: pointer;
+  text-align: start;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.primary {
+  padding: 8px 12px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+.primary:hover { background: var(--accent-hover); }
+.primary svg, .textAction svg { flex: none; }
+.textAction { color: var(--accent); border-radius: 4px; }
+.textAction:hover { text-decoration: underline; text-underline-offset: 3px; }
+.scanActions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin-top: auto; }
+.panel > .textAction { margin-top: 12px; }
+
+.expertList, .newsList, .callList { width: 100%; }
+.expertList li + li, .newsList li + li, .callList li + li { border-top: 1px solid var(--line); }
+
+.expertList button, .newsList a {
+  display: grid;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px;
+  color: var(--ink);
+  border-radius: 4px;
+  text-align: left;
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.expertList button { grid-template-columns: auto minmax(0, 1fr) minmax(0, .85fr) 16px; gap: 12px; padding-block: 9px; }
+.expertise { font-size: .75rem; color: var(--muted); }
+.newsList a { grid-template-columns: minmax(0, 1fr) 16px; padding: 8px 4px; }
+.expertList button:hover, .newsList a:hover { color: var(--accent); background: var(--subtle); }
+.expertList svg, .newsList svg { color: var(--muted); }
+.expertList strong, .newsList strong, .callList strong { display: block; font-size: .875rem; font-weight: 650; line-height: 1.35; }
+.expertList small, .newsList small, .callList small { color: var(--muted); display: block; font-size: .75rem; line-height: 1.45; }
+.newsList small { margin-bottom: 2px; }
+
+.scanPreview { display: flex; align-items: center; gap: 12px; margin: 4px 0 12px; }
+.scanPreview h3 { line-height: 1.25; }
+.scanPreview p { font-size: .8125rem; }
+.panelCopy { margin-bottom: 16px; }
+
+.emptyAgenda {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 16px;
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+}
+.emptyAgenda svg, .scanResult svg { flex: none; color: var(--accent); }
+.emptyAgenda p { margin-top: 4px; font-size: .875rem; }
+
+.callList li {
+  display: grid;
+  grid-template-columns: minmax(56px, max-content) minmax(0, 1fr) max-content;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 0;
+}
+.callList time { font-size: .875rem; font-weight: 640; }
+.callList time small { font-weight: 450; }
+.callList button { min-height: 44px; color: var(--accent); border-radius: 4px; font-size: .75rem; cursor: pointer; }
+.callList button:hover { text-decoration: underline; }
+
+.dialog.dialog {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  border-radius: var(--radius);
+  gap: 12px;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  font-family: var(--font-inter), "Inter", sans-serif;
+}
+
+.dialog :global([data-slot="dialog-title"]) {
+  padding-right: 24px;
+  font: 650 1.5rem/1.2 var(--display);
+  letter-spacing: -.022em;
+}
+.dialog :global([data-slot="dialog-description"]) { color: var(--muted); }
+.dialog :global([data-slot="dialog-close"]) { padding: 6px; color: var(--muted); background: var(--subtle); }
+.dialog :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.dialogCopy, .briefSteps { font-size: .875rem; line-height: 1.55; }
+.briefSteps { display: grid; gap: 8px; list-style: decimal; padding-left: 20px; }
+.dialogForm { display: grid; gap: 12px; }
+.field { display: grid; gap: 4px; min-width: 0; font-weight: 600; font-size: .875rem; }
+.dialogForm :is(input, select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--control);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 450;
+}
+:global(.dark) .dialogForm :is(input, select) { color-scheme: dark; }
+.dialog .textAction { justify-self: start; }
+.scanProgress {
+  display: grid;
+  place-items: center;
+  gap: 12px;
+  min-height: 152px;
+  padding: 12px;
+  border-radius: 12px;
+  color: #293b43;
+  background: #ecefe8;
+  text-align: center;
+}
+.scanResult { display: flex; gap: 12px; padding: 16px; border-radius: 12px; background: var(--tint); }
+.scanResult h3 { font-weight: 650; }
+.scanResult p { margin-top: 4px; font-size: .875rem; line-height: 1.5; }
+
+@media (min-width: 1440px) {
+  .overview, .details { gap: 20px; }
+  .details { margin-top: 20px; }
+  .panel { padding: 24px; }
+}
+
+@media (max-width: 1050px) {
+  .expertList button { grid-template-columns: auto minmax(0, 1fr) 16px; }
+  .expertise { display: none; }
+  .panel { padding: 16px; }
+}
+
+@media (max-width: 900px) {
+  .details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .details > :last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 640px) {
+  .overview, .details { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .details { margin-top: 12px; }
+  .overview > :first-child { grid-column: auto; }
+  .panel { border-radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog * { scroll-behavior: auto; transition: none; }
+}
+
+.savedSection { background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px; }
+.savedHeader,.savedHeader button,.savedEmpty,.savedEmpty a {display:flex;align-items:center;gap:8px;}
+.savedHeader {gap:12px;}
+.savedHeader h2 {font:680 1.12rem/1.25 "Playground Bricolage",var(--display);}
+.savedHeader p,.savedEmpty p {color:var(--muted);font-size:.8rem;}
+.savedHeader button,.savedEmpty a {color:var(--accent);font-size:.8rem;font-weight:650;min-height:36px;}
+.savedHeader button {margin-left:auto;}
+.savedEmpty,.savedGrid {margin-top:12px;}
+.savedEmpty {justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:6px;}
+.savedGrid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;}
+@media(max-width:640px){.savedGrid{grid-template-columns:1fr;}.savedSection{padding:16px;}}
+
+.requests {display:grid;gap:6px;}
+.requests h3 {font-size:.81rem;font-weight:650;color:var(--muted);}
+.requests li {display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0;}
+.requests li div {flex:1;min-width:0;overflow-wrap:anywhere;}
+.requests li strong,.requests li small {display:block;}
+.requests li small {font-size:.78rem;color:var(--muted);}
+.requestTime,.cancelRequest {min-height:36px;flex:none;color:var(--accent);cursor:pointer;}
+.requestTime {font-weight:600;font-size:.8rem;}
+.requestTime:hover {text-decoration:underline;}
+.cancelRequest {display:grid;place-items:center;width:30px;}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "guide",
+    "file": "guide",
+    "route": "/guides/ai-governance-interview-questions",
+    "x": 240,
+    "y": 227,
+    "width": 720,
+    "height": 112,
+    "heightPage": 2174
+  },
+  {
+    "id": "question",
+    "file": "guide",
+    "route": "/guides/ai-governance-interview-questions",
+    "x": 240,
+    "y": 1609,
+    "width": 720,
+    "height": 55,
+    "heightPage": 2174
+  },
+  {
+    "id": "risk",
+    "file": "risk",
+    "route": "/for/risk_management",
+    "x": 112,
+    "y": 211,
+    "width": 768,
+    "height": 96,
+    "heightPage": 817
+  },
+  {
+    "id": "home-hero",
+    "file": "home",
+    "route": "/",
+    "x": 48,
+    "y": 279,
+    "width": 607,
+    "height": 194,
+    "heightPage": 6246
+  },
+  {
+    "id": "home-feature",
+    "file": "home",
+    "route": "/",
+    "x": 48,
+    "y": 5692,
+    "width": 295,
+    "height": 44,
+    "heightPage": 6246
+  },
+  {
+    "id": "career",
+    "file": "career",
+    "route": "/features/career-profile",
+    "x": 112,
+    "y": 534,
+    "width": 384,
+    "height": 78,
+    "heightPage": 1122
+  },
+  {
+    "id": "fit",
+    "file": "fit",
+    "route": "/features/fit-assessor",
+    "x": 112,
+    "y": 275,
+    "width": 768,
+    "height": 48,
+    "heightPage": 833
+  },
+  {
+    "id": "prep",
+    "file": "prep",
+    "route": "/features/interview-preparation",
+    "x": 112,
+    "y": 275,
+    "width": 768,
+    "height": 101,
+    "heightPage": 1215
+  },
+  {
+    "id": "prep-scope",
+    "file": "prep",
+    "route": "/features/interview-preparation",
+    "x": 112,
+    "y": 851,
+    "width": 976,
+    "height": 71,
+    "heightPage": 1215
+  },
+  {
+    "id": "pricing",
+    "file": "pricing",
+    "route": "/pricing",
+    "x": 112,
+    "y": 211,
+    "width": 976,
+    "height": 160,
+    "heightPage": 2444
+  },
+  {
+    "id": "six-month",
+    "file": "pricing",
+    "route": "/pricing",
+    "x": 625,
+    "y": 1210,
+    "width": 446,
+    "height": 133,
+    "heightPage": 2444
+  },
+  {
+    "id": "pass-cta",
+    "file": "pricing",
+    "route": "/pricing",
+    "x": 625,
+    "y": 1890,
+    "width": 446,
+    "height": 44,
+    "heightPage": 2444
+  },
+  {
+    "id": "signup",
+    "file": "signup",
+    "route": "/login?mode=signup&next=/onboard/upload",
+    "x": 708,
+    "y": 130,
+    "width": 384,
+    "height": 435,
+    "heightPage": 780
+  },
+  {
+    "id": "processing",
+    "file": "privacy",
+    "route": "/privacy",
+    "x": 240,
+    "y": 865,
+    "width": 720,
+    "height": 178,
+    "heightPage": 3159
+  },
+  {
+    "id": "deletion",
+    "file": "privacy",
+    "route": "/privacy",
+    "x": 240,
+    "y": 2505,
+    "width": 720,
+    "height": 144,
+    "heightPage": 3159
+  },
+  {
+    "id": "billing",
+    "file": "terms",
+    "route": "/terms",
+    "x": 240,
+    "y": 891,
+    "width": 720,
+    "height": 178,
+    "heightPage": 3106
+  },
+  {
+    "id": "liability",
+    "file": "terms",
+    "route": "/terms",
+    "x": 240,
+    "y": 2539,
+    "width": 720,
+    "height": 178,
+    "heightPage": 3106
+  },
+  {
+    "id": "refunds",
+    "file": "refunds",
+    "route": "/refunds",
+    "x": 240,
+    "y": 424,
+    "width": 720,
+    "height": 178,
+    "heightPage": 1112
+  }
+]
