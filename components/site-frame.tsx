@@ -9,7 +9,7 @@ const LegacyWorkspaceShell = dynamic(() => import("./global-workspace-shell"))
 export default function SiteFrame({ children }: { children: ReactNode }) {
   const pathname = usePathname()
   const isPlayground =
-    ["/", "/founder", "/tester", "/login", "/settings"].includes(pathname) ||
+    ["/", "/founder", "/tester", "/login", "/student/login", "/settings", "/settings/profile"].includes(pathname) ||
     pathname === "/demo/jobpitch" ||
     pathname.startsWith("/founder/") ||
     pathname.startsWith("/tester/")

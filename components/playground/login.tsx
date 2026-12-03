@@ -53,9 +53,10 @@ type LoginProps = {
   initialWorkspace: Workspace
   returnPath: string | null
   callbackFailed: boolean
+  signup?: boolean
 }
 
-export function PlaygroundLogin({ initialWorkspace, returnPath, callbackFailed }: LoginProps) {
+export function PlaygroundLogin({ initialWorkspace, returnPath, callbackFailed, signup }: LoginProps) {
   const [workspace, setWorkspace] = useState(initialWorkspace)
   const destination = (workspace === initialWorkspace && returnPath) || workspaceHome[workspace]
 
@@ -88,7 +89,7 @@ export function PlaygroundLogin({ initialWorkspace, returnPath, callbackFailed }
             </div>
           </fieldset>
 
-          <SupabaseLogin workspace={workspace} destination={destination} callbackFailed={callbackFailed} />
+          <SupabaseLogin signup={signup} workspace={workspace} destination={destination} callbackFailed={callbackFailed} />
         </div>
 
         <aside className="pg-login-landscape" aria-hidden="true">
@@ -111,10 +112,10 @@ export function PlaygroundLogin({ initialWorkspace, returnPath, callbackFailed }
   )
 }
 
-function SupabaseLogin({ workspace, destination, callbackFailed }: {
-  workspace: Workspace; destination: string; callbackFailed: boolean
+function SupabaseLogin({ workspace, destination, callbackFailed, signup }: {
+  workspace: Workspace; destination: string; callbackFailed: boolean; signup?: boolean
 }) {
-  const [creating, setCreating] = useState(false)
+  const [creating, setCreating] = useState(Boolean(signup))
   const [busy, setBusy] = useState<"google" | "email" | null>(null)
   const [error, setError] = useState(callbackFailed ? "Sign-in could not be completed. Try again." : "")
   const [notice, setNotice] = useState("")

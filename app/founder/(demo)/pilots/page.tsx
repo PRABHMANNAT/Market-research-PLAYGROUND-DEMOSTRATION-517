@@ -1,13 +1,10 @@
 import type { Metadata } from "next"
-import { Suspense } from "react"
-import { PilotRecruitment } from "@/components/playground/founder-demo/pilot-recruitment"
-import { PageHeading } from "@/components/playground/founder-demo/ui"
+import { SherlockWorkspace } from "@/components/playground/sherlock-beta/workspace"
+import { workspaceAccess } from "@/lib/sherlock-beta/access"
 
-export const metadata: Metadata = { title: "Pilot recruitment" }
-export default function PilotsPage() {
-  return (
-    <Suspense fallback={<PageHeading title="Pilot recruitment" description="Find sample prospects who fit your audience." />}>
-      <PilotRecruitment />
-    </Suspense>
-  )
+export const dynamic="force-dynamic"
+export const metadata:Metadata={title:"Sherlock"}
+export default async function SherlockPage(){
+  const access = await workspaceAccess()
+  return <SherlockWorkspace access={access} demo={access === "setup" && process.env.NODE_ENV === "development"} />
 }

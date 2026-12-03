@@ -3,24 +3,26 @@
 import { useState, useEffect, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowLeftRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronLeft, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
+import { ArrowLeftRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronLeft, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, LogIn, LogOut, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { useAppTheme } from "@/components/theme/ThemeProvider"
-import { founderDemoRoutes as routes, workspaceHome, type Workspace } from "@/lib/playground/routes"
+import { signOutOfPlayground } from "@/app/login/actions"
+import { founderDemoRoutes as routes, signInHref, workspaceHome, type Workspace } from "@/lib/playground/routes"
 import { PlaygroundBrand, PlaygroundMark } from "./brand"
 import { SocratesNavIcon } from "./founder-demo/crm-socrates-logo"
 import { PersonAvatar } from "./person-avatar"
+import { FounderNotifications } from "./sherlock-beta/dashboard"
 import styles from "./founder-demo/founder-demo.module.css"
 import rail from "./workspace-rail.module.css"
 
 const railPreference = "playground:workspace-rail-expanded"
 
 const founderPages = [
-  { title: "Overview", href: routes.dashboard, icon: LayoutDashboard, section: routes.dashboard },
+  { title: "Dashboard", href: routes.dashboard, icon: LayoutDashboard, section: routes.dashboard },
   { title: "Simulation", href: routes.sandbox, icon: FlaskConical, section: routes.sandbox },
-  { title: "Pilot recruitment", href: routes.pilots, icon: ScanSearch, section: routes.pilots },
+  { title: "Sherlock", href: routes.pilots, icon: ScanSearch, section: routes.pilots },
   { title: "Connections", href: routes.connections, icon: Handshake, section: routes.connections },
   { title: "Atlas", href: routes.research, icon: SocratesNavIcon, section: routes.research },
   { title: "Validation campaigns", href: routes.campaigns, icon: ClipboardList, section: routes.dashboard },
@@ -34,20 +36,24 @@ const testerPages = [
   { title: "Opportunities", href: "/tester/opportunities", icon: BriefcaseBusiness, section: "/tester/opportunities" },
 ]
 
-export function ThemeButton() {
+export function ThemeButton({ inAccountMenu = false }: { inAccountMenu?: boolean } = {}) {
   const { theme, toggleTheme } = useAppTheme()
   const dark = theme === "dark"
   const label = dark ? "Switch to light mode" : "Switch to dark mode"
   const Icon = dark ? Sun : Moon
-  return <button type="button" className="pg-icon-button" aria-label={label} title={label} onClick={toggleTheme}><Icon size={18} aria-hidden="true" /></button>
+  return <button type="button" className={inAccountMenu ? styles.accountItem : "pg-icon-button"} aria-label={label} title={label} onClick={toggleTheme}>
+    <Icon size={inAccountMenu ? 16 : 18} aria-hidden="true" />
+    {inAccountMenu && (dark ? "Light mode" : "Dark mode")}
+  </button>
 }
 
 export function PlaygroundWorkspace({
-  children, workspace, company, signedIn = false, showStudies = false, productPicker, demo = false,
+  children, workspace, company, signedIn = false, liveNotifications = signedIn, showStudies = false, productPicker, demo = false,
 }: {
   children: ReactNode
   workspace: Workspace
   signedIn?: boolean
+  liveNotifications?: boolean
   showStudies?: boolean
   company?: string
   productPicker?: ReactNode
@@ -57,8 +63,12 @@ export function PlaygroundWorkspace({
   const router = useRouter()
   const [searching, setSearching] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [accountOpen, setAccountOpen] = useState(false)
   const [railExpanded, setRailExpanded] = useState(false)
   const founder = workspace === "founder"
+  const workspaceLabel = founder ? "Founder workspace" : "Tester workspace"
+  const avatar = founder ? "vibrent_6" : "vibrent_2"
+  const closeAccount = () => { setAccountOpen(false); setMenuOpen(false) }
   const settings = founder ? "/settings" : "/tester/settings"
   const pages = [
     ...(founder ? founderPages : testerPages),
@@ -66,6 +76,7 @@ export function PlaygroundWorkspace({
     { title: "Settings", href: settings, icon: Settings2, section: settings },
   ]
   const current = pages.find(({ href }) => pathname === href)
+    ?? (founder && pathname === "/settings/profile" ? { title: "Personal settings", section: settings } : undefined)
     ?? (pathname.startsWith("/founder/testers/") ? { title: "Tester profile", section: routes.connections } : pages[0])
   const primary = founder ? founderPages.filter(({ href, section }) => href === section) : testerPages
   const studio = pathname === routes.sandbox || pathname === routes.pilots
@@ -127,16 +138,34 @@ export function PlaygroundWorkspace({
             </Link>)}
           </nav>
           <div className={styles.sidebarFooter}>
-            <Link href={settings} className={`${styles.navLink} ${rail.link}`} aria-current={pathname === settings ? "page" : undefined} onClick={() => setMenuOpen(false)}><Settings2 size={20} aria-hidden="true" /><span>Settings</span></Link>
-            <Popover>
-              <PopoverTrigger asChild aria-controls="workspace-options"><button type="button" className={`${styles.navLink} ${rail.link}`} aria-label="Workspace options"><PersonAvatar avatar={founder ? "vibrent_6" : "vibrent_2"} size={32} /><span>Workspace options</span></button></PopoverTrigger>
-              <PopoverContent id="workspace-options" className={`pg-crm ${styles.accountPanel}`} align="start" aria-label="Workspace options">
-                <strong>{founder ? company ?? "Swasth MedTech" : "Tester workspace"}</strong>
-                {founder && company === "JobPitch Studio" && <small>Krish Mootoosamy · Founder</small>}
-                <div>Appearance <ThemeButton /></div>
-                <Link href={founder ? "/tester" : routes.dashboard}><ArrowLeftRight size={15} />{founder ? "Tester workspace" : "Founder workspace"}</Link>
-                {signedIn && <Link href={settings + "#account"}>Account settings</Link>}
-                <small>Playground by InGen Labs</small>
+            <Link href={settings} className={`${styles.navLink} ${rail.link}`} aria-current={pathname === settings ? "page" : current.section === settings ? "location" : undefined} onClick={() => setMenuOpen(false)}><Settings2 size={20} aria-hidden="true" /><span>Settings</span></Link>
+            <Popover open={accountOpen} onOpenChange={setAccountOpen}>
+              <PopoverTrigger asChild aria-controls="workspace-options">
+                <button type="button" className={`${styles.navLink} ${rail.link}`} aria-label="Workspace options">
+                  <PersonAvatar avatar={avatar} size={32} /><span>Workspace options</span>
+                </button>
+              </PopoverTrigger>
+              <PopoverContent id="workspace-options" className={`pg-crm ${styles.accountPanel}`} side="top" align="start" sideOffset={10} collisionPadding={12} aria-label="Workspace options">
+                <div className={styles.accountIdentity}>
+                  <PersonAvatar avatar={avatar} size={36} />
+                  <div><strong>{signedIn ? company || "Playground account" : "Guest"}</strong><small>{workspaceLabel}</small></div>
+                </div>
+                <div className={styles.accountGroup}>
+                  {(founder || signedIn) && <Link className={styles.accountItem} href={founder ? "/settings/profile" : settings + "#account"} onClick={closeAccount}>
+                    <UserRound size={16} aria-hidden="true" />{founder ? "Personal settings" : "Account settings"}
+                  </Link>}
+                  <Link className={styles.accountItem} href={founder ? workspaceHome.tester : workspaceHome.founder} onClick={closeAccount}>
+                    <ArrowLeftRight size={16} aria-hidden="true" />{founder ? "Tester workspace" : "Founder workspace"}
+                  </Link>
+                  <ThemeButton inAccountMenu />
+                </div>
+                <div className={styles.accountGroup}>
+                  {signedIn ? <form action={signOutOfPlayground}>
+                    <button type="submit" className={styles.accountItem}><LogOut size={16} aria-hidden="true" />Sign out</button>
+                  </form> : <Link className={styles.accountItem} href={signInHref(workspace, pathname)} onClick={closeAccount}>
+                    <LogIn size={16} aria-hidden="true" />Sign in
+                  </Link>}
+                </div>
               </PopoverContent>
             </Popover>
           </div>
@@ -168,8 +197,7 @@ export function PlaygroundWorkspace({
                 </button>
               </PopoverTrigger>
               <PopoverContent id="workspace-notifications" align="end" className={styles.notifications} aria-label="Notifications">
-                <strong>Notifications</strong>
-                <p>No new notifications.</p>
+                {founder && liveNotifications ? <FounderNotifications /> : <><strong>Notifications</strong><p>No notifications yet.</p></>}
               </PopoverContent>
             </Popover>
           </div>

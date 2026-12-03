@@ -4,7 +4,8 @@ import { getRole, homePathForRole } from "@/lib/auth"
 import { founderDemoRoutes, isPlaygroundWorkspacePath, safeReturnPath, signInHref, workspaceForPath } from "@/lib/playground/routes"
 import { getSupabaseEnv, isSupabaseConfigured } from "@/lib/supabase/config"
 
-const publicDemoPaths = new Set<string>(Object.values(founderDemoRoutes))
+const publicDemoPaths = new Set<string>(Object.values(founderDemoRoutes).filter(path =>
+  path !== founderDemoRoutes.dashboard && path !== founderDemoRoutes.pilots && path !== founderDemoRoutes.connections))
 const LEGACY_LOGIN_PATH = "/student/login"
 
 export async function proxy(request: NextRequest) {

@@ -38,13 +38,18 @@ export function DashboardDate() {
   return <p className={board.date}>{today && <time dateTime={dayKey(today)}>{todayFormat.format(today)}</time>}</p>
 }
 
-export function DashboardCalendar() {
+type CalendarPreview = {
+  meeting: { date: string; time: string; title: string; name: string; role: string; avatar?: string }
+  pending: Array<{ id: string; name: string; role: string }>
+}
+
+export function DashboardCalendar({ preview }: { preview?: CalendarPreview } = {}) {
   const { state, product } = useFounderDemo()
   const today = useToday()
   const [selected, setSelected] = useState<Date | null>(null)
   const [view, setView] = useState<"agenda" | "month">("agenda")
   const [monthStart, setMonthStart] = useState<Date | null>(null)
-  const date = monthStart ?? today
+  const date = monthStart ?? (preview ? new Date(preview.meeting.date + "T00:00") : today)
   if (!date || !today) {
     return <section className={board.card} aria-label="Calendar">
       <header className={board.head}><h2>Calendar</h2></header>
@@ -76,10 +81,12 @@ export function DashboardCalendar() {
     {time:"09:30", title:"Interview scorecard walkthrough", name:"Nia Ellis", role:"Talent operations lead", avatar:"vibrent_4"},
     {time:"14:30", title:"Panel debrief review", name:"Ari Cole", role:"Hiring manager", avatar:"vibrent_9"}
   ] : sampleMeetings
-  const meetings = [...agenda.map((meeting) => ({ ...meeting, date: tomorrow })), ...planned]
+  const meetings = preview ? [preview.meeting] : [...agenda.map((meeting) => ({ ...meeting, date: tomorrow })), ...planned]
   const entries = meetings
-    .filter((meeting) => selected ? meeting.date === selectedKey : new Date(`${meeting.date}T${meeting.time}`) >= today)
+    .filter((meeting) => selected ? meeting.date === selectedKey : Boolean(preview) || new Date(`${meeting.date}T${meeting.time}`) >= today)
     .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time))
+  const pending = !selected ? preview?.pending ?? [] : []
+  const callHref = founderDemoRoutes.connections + (preview ? "" : product.audience === "hiring" ? "#calls" : "#experts")
 
   function moveMonth(amount: number) {
     setMonthStart(new Date(year, month + amount, 1))
@@ -97,7 +104,7 @@ export function DashboardCalendar() {
       {view === "month" ? <div className={board.month}>
         <div className={board.monthNav}>
           <h3 aria-live="polite">{monthFormat.format(date)}</h3>
-          <button type="button" onClick={() => { setMonthStart(null); setSelected(today) }}>Today</button>
+          <button type="button" onClick={() => { setMonthStart(preview ? today : null); setSelected(today) }}>Today</button>
           <button type="button" onClick={() => moveMonth(-1)} aria-label="Previous month"><ChevronLeft size={16} /></button>
           <button type="button" onClick={() => moveMonth(1)} aria-label="Next month"><ChevronRight size={16} /></button>
         </div>
@@ -116,23 +123,33 @@ export function DashboardCalendar() {
           <h3 aria-live="polite">{selected ? shortDayFormat.format(selected) : "Upcoming meetings"}</h3>
           {selected && <button type="button" onClick={() => setSelected(null)}>Show upcoming</button>}
         </div>
-        {entries.length ? <ul className={board.meetings}>
+        {entries.length || pending.length ? <ul className={board.meetings}>
           {entries.map(({ date: day, time, title, name, role, avatar }, index) => {
             const dateTime = day + "T" + time
             const start = new Date(dateTime)
             return <li key={dateTime + title}>
               {!selected && day !== entries[index - 1]?.date && <p className={board.meetingDate}>{shortDayFormat.format(start)}</p>}
-              <a href={meetUrl}>
+              <Link href={preview ? callHref : meetUrl}>
                 <time dateTime={dateTime}>{timeFormat.format(start)}</time>
                 <div><strong>{title}</strong><small>{name} · {role}</small></div>
                 <PersonAvatar avatar={avatar} size={32} /><ArrowUpRight size={14} aria-hidden="true" />
-                <span className="sr-only">Open in Playground Meet</span>
-              </a>
+                <span className="sr-only">{preview ? "Open demo connections" : "Open in Playground Meet"}</span>
+              </Link>
             </li>
           })}
+          {pending.map(person => <li key={person.id}>
+            <Link href={callHref}>
+              <span aria-hidden="true" />
+              <div><strong>{person.name}</strong><small>{person.role} · Call request pending</small></div>
+              <PersonAvatar size={32} /><ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
+          </li>)}
         </ul> : <p className={board.noMeetings}>{selected ? "No meetings scheduled for this day." : "No upcoming meetings."}</p>}
       </div>}
-      <footer className={board.calendarFoot}><span><Video size={15} />Playground Meet</span><Link href={founderDemoRoutes.connections + (product.audience === "hiring" ? "#calls" : "#experts")}>Plan a call <ArrowRight size={14} /></Link></footer>
+      <footer className={board.calendarFoot}>
+        <span><Video size={15} />{preview ? "Demo calendar" : "Playground Meet"}</span>
+        <Link href={callHref}>{preview ? "Open connections" : "Plan a call"} <ArrowRight size={14} /></Link>
+      </footer>
     </section>
   )
 }

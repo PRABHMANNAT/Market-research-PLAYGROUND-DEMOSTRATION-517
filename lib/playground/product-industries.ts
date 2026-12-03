@@ -130,13 +130,17 @@ const industryAliases: Record<string, IndustryId> = {
 }
 const normalize = (value: string) => value.trim().toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
 
-export function findIndustry(value: unknown): Industry | undefined {
-  if (isIndustryId(value)) return industries[value]
+export function findIndustryId(value: unknown): IndustryId | undefined {
+  if (isIndustryId(value)) return value
   if (typeof value !== "string") return
   const key = normalize(value)
   const match = industryOptions.find(({ label, id }) => normalize(label) === key || normalize(id) === key)
   const alias = Object.hasOwn(industryAliases, key) ? industryAliases[key] : undefined
-  const id = match?.id ?? alias
+  return match?.id ?? alias
+}
+
+export function findIndustry(value: unknown): Industry | undefined {
+  const id = findIndustryId(value)
   return id ? industries[id] : undefined
 }
 

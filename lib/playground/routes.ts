@@ -18,7 +18,7 @@ export const founderDemoRoutes = {
 } as const
 
 export function isPlaygroundWorkspacePath(path: string) {
-  return /^\/(founder|tester)(?:[/?#]|$)/.test(path) || /^\/settings(?:[?#]|$)/.test(path)
+  return /^\/(founder|tester)(?:[/?#]|$)/.test(path) || /^\/settings(?:\/profile)?(?:[?#]|$)/.test(path)
 }
 
 export function firstParam(value: string | string[] | undefined) {

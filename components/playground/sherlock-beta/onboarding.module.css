@@ -1,0 +1,19 @@
+.sheet { width: min(100%, 660px); margin: clamp(4px,3vh,32px) auto; padding: clamp(18px,3.2vw,38px); background:var(--surface,#fff); border:1px solid var(--line,#dedfd8); border-radius:20px; }
+.step { display:flex; align-items:center; justify-content:space-between; gap:10px; font-size:.75rem; color:var(--muted); }
+.sheet progress { display:block; appearance:none; width:100%; height:4px; margin:9px 0 24px; border:0; border-radius:2px; background:#e8ece2; color:#647d44; }
+.sheet progress::-webkit-progress-bar { background:#e8ece2; border-radius:2px; }
+.sheet progress::-webkit-progress-value { background:#647d44; border-radius:2px; }
+.sheet progress::-moz-progress-bar { background:#647d44; }
+.sheet h1 { font:630 clamp(1.65rem, 3vw, 2.5rem)/1.12 var(--display, sans-serif); letter-spacing:-.05em; }
+.sheet form { margin-top:20px; gap:14px; }
+.sheet label { gap:6px; }
+.sheet details { padding-block:8px; border-block:1px solid var(--line); }
+.sheet summary { cursor:pointer; color:var(--muted); font-size:.83rem; }
+.sheet details label { margin-top:12px; }
+.choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:8px; }
+.choices label { padding:10px; border:1px solid var(--line); border-radius:9px; cursor:pointer; }
+.choices label:has(:checked) { border-color:#9aa985; background:#f2f6eb; }
+.choices input { accent-color:#425b32; }
+.buttons { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding-top:12px; }
+.buttons button { min-height:38px; padding:7px 14px; border-radius:8px; cursor:pointer; font-weight:600; font-size:.83rem; }
+.buttons button[type=submit] { background:var(--lime,#d9f279); color:#263119; margin-left:auto; }

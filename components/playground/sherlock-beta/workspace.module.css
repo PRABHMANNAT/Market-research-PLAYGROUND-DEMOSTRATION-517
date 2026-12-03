@@ -1,0 +1,65 @@
+
+.headActions,.composeMeta,.links,.formRow {display:flex;gap:8px;align-items:center;}
+.headActions {flex:none;gap:6px;}
+.brandCopy {flex:none;white-space:nowrap;}
+.refineHint {margin:0 0 7px 2px;color:var(--muted);font-size:.72rem;line-height:1.4;}
+@media (min-width:761px) {
+  .searchLayout.searchLayout {grid-template-columns:clamp(270px,36%,500px) minmax(0,1fr);}
+}
+.history {display:grid;gap:4px;max-height:190px;overflow:auto;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.8rem;}
+.history button {text-align:left;padding:4px 6px;overflow-wrap:anywhere;border-radius:5px;}
+.history button:hover,.history button[aria-current] {background:var(--tint);}
+.messages {display:grid;gap:12px;font-size:.84rem;line-height:1.55;overflow-wrap:anywhere;}
+.messages li[data-author=founder] {justify-self:end;max-width:93%;border-radius:8px;padding:6px 9px;background:var(--tint);}
+.composeMeta {justify-content:space-between;margin-top:7px;color:var(--muted);font-size:.7rem;}
+.composeMeta button,.textLink,.links a {display:inline-flex;align-items:center;gap:5px;}
+.textLink {margin-top:10px;color:var(--accent,#435a25);font-size:.8rem;font-weight:600;text-decoration:underline;text-underline-offset:3px;}
+.resultList {border-top:1px solid var(--scanner-line);}
+.resultsFooter button {margin-inline-start:auto;}
+.initials {display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:#465e4d;color:#eef4de;font-size:.76rem;font-weight:650;}
+.more {padding:5px 0;color:var(--scanner-accent);font-size:.75rem;cursor:pointer;}
+.more:hover {text-decoration:underline;}
+.dialog.dialog {max-height:90dvh;overflow:auto;background:#fcfdf9;color:#232821;border-color:#d7ddcf;}
+.form {display:grid;gap:10px;}
+.form label {display:grid;gap:4px;font-size:.79rem;font-weight:550;}
+.form label:has(input[type=checkbox]) {display:flex;align-items:center;gap:7px;}
+.form :is(input:not([type=checkbox]),select,textarea) {width:100%;border:1px solid #b9c6b4;border-radius:7px;padding:7px 9px;background:#fff;color:#232821;font:inherit;}
+.formRow > * {flex:1;min-width:0;}
+.action {width:fit-content;border-radius:7px;padding:8px 14px;background:#d9f279;color:#253018;font-size:.82rem;font-weight:650;cursor:pointer;}
+.action:disabled {opacity:.6;}
+.error {color:#9b382b;font-size:.76rem;margin-bottom:5px;}
+.links {flex-wrap:wrap;}
+.links a {color:#425f33;font-size:.8rem;text-decoration:underline;}
+
+.reviewContext,.calendarList {display:grid;gap:10px;margin:10px 0;}
+.reviewContext > div,.calendarList > li {display:grid;gap:4px;padding-block:8px;border-bottom:1px solid #dce3d7;overflow-wrap:anywhere;font-size:.83rem;}
+.reviewContext dt,.calendarList span {color:#586457;font-size:.76rem;}
+.calendarList button {width:fit-content;text-align:left;color:#455d33;text-decoration:underline;text-underline-offset:3px;cursor:pointer;}
+.dashboardSubhead {margin-top:18px;}
+.historySelect {width:100%;margin-top:4px;padding:5px 7px;border:1px solid var(--line);border-radius:6px;overflow:hidden;text-overflow:ellipsis;}
+
+.calendarStatus {width:fit-content;font-weight:600;}
+.calendarStatus[data-status=scheduled],.calendarStatus[data-status=rescheduled] {color:#3b6339;}
+.calendarStatus[data-status=requested],.calendarStatus[data-status=under_review],.calendarStatus[data-status=outreach],.calendarStatus[data-status=awaiting_response] {color:#775321;}
+
+.dashboardNotice {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--tint);
+  color: var(--ink);
+  font-size: .8125rem;
+}
+.dashboardNotice summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
+.dashboardNotice summary span { color: var(--accent); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.dashboardNotice ol { display: grid; gap: 6px; padding-inline-start: 20px; margin-top: 10px; list-style: decimal; overflow-wrap: anywhere; }
+.dashboardNotice code { font-size: .75rem; }
+.dashboardGrid { align-items: stretch; }
+.dashboardGrid section h2 { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+.dashboardGrid section h2 svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+.dashboardGrid section > p { color: var(--muted); font-size: .875rem; }
+.dashboardProject { padding: 16px; border-radius: 10px; background: var(--feature); color: var(--feature-ink); }
+.dashboardProject p { margin-top: 4px; color: var(--feature-muted); font-size: .875rem; }

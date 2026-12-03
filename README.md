@@ -39,3 +39,7 @@ To add more keys, add a new environment variable and append another provider in 
 ## PM artifacts
 
 Each `/pm` assistant response is normalized to an `ArtifactEnvelope` from `lib/llm/schema.ts`. The right pane renders the latest artifact with version history, JSON export, PNG export, and per-block drill-down prompts.
+
+## Sherlock
+
+See the [Sherlock beta setup and operations guide](docs/SHERLOCK.md) for database migrations, CSV imports, research workers, and tests.
