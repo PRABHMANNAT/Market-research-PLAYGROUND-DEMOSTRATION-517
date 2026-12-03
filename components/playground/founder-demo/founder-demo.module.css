@@ -20,6 +20,21 @@
 .navLink svg { flex: none; stroke-width: 1.65; }
 .navLink:hover, .compactBrand:hover { background: #30332c; color: white; }
 .navLink[aria-current] { background: var(--lime); color: #253018; }
+@media (prefers-reduced-motion: no-preference) {
+  .navLink:is(:hover, :focus-visible, [aria-current]) :global(.socrates-ring) {
+    animation: atlas-nav-orbit 1.15s cubic-bezier(.2, .75, .25, 1);
+  }
+  .navLink:is(:hover, :focus-visible, [aria-current]) :global(.socrates-eyes) {
+    animation: atlas-nav-blink 1.15s ease-in-out;
+  }
+}
+@keyframes atlas-nav-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes atlas-nav-blink {
+  0%, 58%, 76%, 100% { transform: scaleY(1); }
+  67% { transform: scaleY(.2); }
+}
 .navLink > span:last-child {
   position: absolute; left: calc(100% + 12px); z-index: 5; opacity: 0; white-space: nowrap;
   border-radius: 6px; padding: 6px 10px; background: #292d24; color: white;

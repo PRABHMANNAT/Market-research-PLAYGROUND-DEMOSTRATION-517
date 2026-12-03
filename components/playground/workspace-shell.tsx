@@ -10,6 +10,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { useAppTheme } from "@/components/theme/ThemeProvider"
 import { founderDemoRoutes as routes, workspaceHome, type Workspace } from "@/lib/playground/routes"
 import { PlaygroundBrand, PlaygroundMark } from "./brand"
+import { SocratesNavIcon } from "./founder-demo/crm-socrates-logo"
 import { PersonAvatar } from "./person-avatar"
 import styles from "./founder-demo/founder-demo.module.css"
 
@@ -18,7 +19,7 @@ const founderPages = [
   { title: "Sherlock Sandbox", href: routes.sandbox, icon: FlaskConical, section: routes.sandbox },
   { title: "Pilot recruitment", href: routes.pilots, icon: ScanSearch, section: routes.pilots },
   { title: "Connections", href: routes.connections, icon: Handshake, section: routes.connections },
-  { title: "Atlas", href: routes.research, icon: Radar, section: routes.research },
+  { title: "Atlas", href: routes.research, icon: SocratesNavIcon, section: routes.research },
   { title: "Validation campaigns", href: routes.campaigns, icon: ClipboardList, section: routes.dashboard },
   { title: "Market intelligence", href: routes.market, icon: Radar, section: routes.dashboard },
   { title: "Product evidence", href: routes.evidence, icon: ChartColumnIncreasing, section: routes.dashboard },
