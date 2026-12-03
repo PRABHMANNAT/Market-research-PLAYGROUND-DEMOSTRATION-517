@@ -10,6 +10,7 @@ import { jobPitchProduct } from "@/lib/playground/founder-demo"
 import { people } from "@/lib/playground/jobpitch"
 import { founderDemoRoutes } from "@/lib/playground/routes"
 import { useFounderDemo } from "./workspace"
+import { SocratesHome } from "./socrates-home"
 import { MarketIntelligence } from "./market-intelligence"
 import { JobPitchObservation } from "./jobpitch-observation"
 import { BrowserSheet } from "./jobpitch-browser"
@@ -83,12 +84,14 @@ function Optic() {
 export function ResearchWorkspace() {
   const {product} = useFounderDemo()
   const router = useRouter()
+  const [question,setQuestion] = useState("")
   const [full,setFull] = useState(false)
   const [pitchOpen,setPitchOpen] = useState(false)
   const [pitchStep,setPitchStep] = useState(-1)
-  if (product.id!=="jobpitch") return <MarketIntelligence/>
+  if (!question) return <SocratesHome onSubmit={setQuestion}/>
+  if (product.id!=="jobpitch") return <><button style={{padding:"10px 24px",textAlign:"left"}} onClick={()=>setQuestion("")}>← Atlas · New question</button><p style={{padding:"0 24px 16px",color:"#52644c"}}>{question}</p><MarketIntelligence/></>
   return <>
-    <JobPitchFocus optic={<Optic/>} hidden={full} onFull={()=>setFull(true)}/>
+    <JobPitchFocus initialQuestion={question} onHome={()=>setQuestion("")} optic={<Optic/>} hidden={full} onFull={()=>setFull(true)}/>
     <JobPitchDesk onQuick={()=>{setFull(false);setPitchOpen(false)}} onOverview={()=>router.push(founderDemoRoutes.dashboard)} onPitch={()=>setPitchOpen(true)} hidden={!full || pitchOpen}/>
     {pitchOpen && <JobPitchPitch step={pitchStep} onStep={setPitchStep} onWorkspace={()=>setPitchOpen(false)}/>}
   </>

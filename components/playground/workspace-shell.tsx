@@ -3,7 +3,7 @@
 import { useState, useEffect, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowLeftRight, ArrowUpRight, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
+import { ArrowLeftRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -18,7 +18,7 @@ const founderPages = [
   { title: "Sherlock Sandbox", href: routes.sandbox, icon: FlaskConical, section: routes.sandbox },
   { title: "Pilot recruitment", href: routes.pilots, icon: ScanSearch, section: routes.pilots },
   { title: "Connections", href: routes.connections, icon: Handshake, section: routes.connections },
-  { title: "Market research", href: routes.research, icon: Radar, section: routes.research },
+  { title: "Atlas", href: routes.research, icon: Radar, section: routes.research },
   { title: "Validation campaigns", href: routes.campaigns, icon: ClipboardList, section: routes.dashboard },
   { title: "Market intelligence", href: routes.market, icon: Radar, section: routes.dashboard },
   { title: "Product evidence", href: routes.evidence, icon: ChartColumnIncreasing, section: routes.dashboard },
@@ -118,7 +118,7 @@ export function PlaygroundWorkspace({
       </aside>
       <div className={styles.body}>
         <header className={styles.toolbar}>
-          <div className={styles.crumb}><span>Workspace</span><ChevronRight size={14} aria-hidden="true" />{studio ? <h1>{current.title}</h1> : <strong>{current.title}</strong>}</div>
+          <div className={styles.crumb}>{pathname !== routes.research && <><span>Workspace</span><ChevronRight size={14} aria-hidden="true" />{studio ? <h1>{current.title}</h1> : <strong>{current.title}</strong>}</>}</div>
           <div className={styles.toolbarActions}>
             <Dialog open={searching} onOpenChange={setSearching}>
               <DialogTrigger asChild aria-controls="workspace-page-search"><button type="button" className={styles.searchTrigger} aria-label="Search workspace pages"><Search size={16} aria-hidden="true" /><span>Find a page</span><kbd>{shortcut}</kbd></button></DialogTrigger>
@@ -135,6 +135,10 @@ export function PlaygroundWorkspace({
               </DialogContent>
             </Dialog>
             {productPicker}
+            <Popover>
+              <PopoverTrigger asChild><button type="button" className={styles.notificationButton} aria-label="Notifications"><Bell size={19}/></button></PopoverTrigger>
+              <PopoverContent align="end" className={styles.notifications}><strong>Notifications</strong><p>No new notifications.</p></PopoverContent>
+            </Popover>
           </div>
         </header>
         <main className={styles.main} tabIndex={-1} id={mainId}>

@@ -19,11 +19,11 @@ const responses:Record<Step,string>={Competitors:"Three alternatives applicants 
 function intent(text:string):Step|null{
   if(/pilot users?|industry|professionals?|canva|mastercard|deloitte|deepak|testers?|people|participants?|recruit|find.*(?:person|help|fix|specialist|reviewer|designer|engineer)|shortlist|request.*call/i.test(text))return "People"
   if(/website|scan|audit|critical|issues?/i.test(text))return "Website"
-  if(/market research|report|research|market analys/i.test(text))return "Market"
+  if(/validate|assumption|market research|report|research|market analys/i.test(text))return "Market"
   if(/compet|edge|advantage|alternative|benefit/i.test(text))return "Competitors"
   return null
 }
-export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>void;hidden:boolean}){
+export function JobPitchFocus({optic,onFull,hidden,initialQuestion,onHome}:{initialQuestion?:string;onHome:()=>void;optic:ReactNode;onFull:()=>void;hidden:boolean}){
   const [turns,setTurns]=useState<Turn[]>([])
   const [panel,setPanel]=useState<Step>("Competitors")
   const [mobile,setMobile]=useState<"chat"|"work">("chat")
@@ -32,6 +32,7 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
   const [draft,setDraft]=useState("")
   const [ready,setReady]=useState(false)
   const activeFinding=useRef("coach-sharing")
+  const launched=useRef(false)
   const log=useRef<HTMLDivElement>(null)
   const last=turns.findLast(turn=>turn.step)?.step || "Competitors"
   const next=steps[Math.min(steps.indexOf(last)+1,3)]
@@ -62,6 +63,11 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
     setDraft("")
     if(step){setPanel(step);setMobile(step==="Competitors"?"chat":"work")}
   }
+  useEffect(()=>{
+    if(!ready || launched.current || !initialQuestion)return
+    launched.current=true
+    send(initialQuestion.replace(/our product/gi,"JobPitch").replace(/our website/gi,"JobPitch website"))
+  },[ready,initialQuestion])
   function findHelp(id:string){
     const finding=scanFinding(id)
     if(finding)send("Find "+specialties[finding.specialty]+" for this finding",id)
@@ -69,8 +75,8 @@ export function JobPitchFocus({optic,onFull,hidden}:{optic:ReactNode;onFull:()=>
   function open(step:Step,id?:string,text=""){if(step==="People"){setFindingId(id);setAudience(audienceFor(text))}setPanel(step);setMobile(step==="Competitors"?"chat":"work")}
   function reset(){setTurns([]);setDraft("");setFindingId(undefined);open("Competitors")}
   return <section className={desk.desk} hidden={hidden} data-split={split||undefined} data-view={mobile}>
-    <header className={desk.head}><div className={desk.identity}><span><Telescope size={20}/></span><h1>Sherlock<span>.</span></h1></div>
-      <div className={desk.headActions}>{turns.length>0 && <button onClick={reset} aria-label="New chat"><RotateCcw size={14}/></button>}<button onClick={onFull}>Full workspace <ArrowRight size={14}/></button></div></header>
+    <header className={desk.head}><div className={desk.identity}><span><Telescope size={20}/></span><h1>Atlas<span>.</span></h1></div>
+      <div className={desk.headActions}>{turns.length>0 && <button onClick={onHome} aria-label="New chat"><RotateCcw size={14}/></button>}<button onClick={onFull}>Full workspace <ArrowRight size={14}/></button></div></header>
     {split && <div className={desk.mobileSwitch}><button aria-pressed={mobile==="chat"} onClick={()=>setMobile("chat")}><MessageSquare size={14}/> Chat</button><button aria-pressed={mobile==="work"} onClick={()=>setMobile("work")}><PanelsTopLeft size={14}/> {panel}</button></div>}
     <div className={desk.workbench}><section className={desk.chat} data-empty={!turns.length||undefined} aria-label="Sherlock conversation">
       {!turns.length?<div className={desk.welcome}><div className={desk.welcomeInner}>{optic}<h2>Who’s competing<br/>with JobPitch?</h2>

@@ -23,6 +23,7 @@ export function useFounderDemo() {
 export function FounderDemoWorkspace({ children, showStudies }: { children: ReactNode; showStudies: boolean }) {
   const pathname = usePathname()
   const dashboard = pathname === founderDemoRoutes.dashboard
+  const research = pathname === founderDemoRoutes.research
   const [state, dispatch] = useReducer(demoReducer, initialDemoState)
   const [ready, setReady] = useState(false)
   const product = state.products.find(({ id }) => id === state.productId) ?? state.products[0]
@@ -67,7 +68,7 @@ export function FounderDemoWorkspace({ children, showStudies }: { children: Reac
           <ChevronDown size={14} aria-hidden="true" />
         </div>
       }>
-        <div className={dashboard ? `${styles.content} ${styles.dashboardContent}` : styles.content} key={product.id}>{children}</div>
+        <div className={research ? `${styles.compassContent} ${styles.compassPage}` : dashboard ? `${styles.content} ${styles.dashboardContent}` : styles.content} key={product.id}>{children}</div>
       </PlaygroundWorkspace>
     </FounderDemoContext.Provider>
   )

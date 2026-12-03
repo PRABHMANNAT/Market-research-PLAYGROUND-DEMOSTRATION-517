@@ -567,3 +567,32 @@
   .frame:has([data-jobpitch-desk]) .sidebar {align-self:stretch;flex:none;}
   .frame:has([data-jobpitch-desk]) .body {height:auto;flex:1;}
 }
+
+/* Shared frame dimensions and palette from the Playground CRM shell. */
+.workspace.workspace {background:#dadcd5;padding:12px;height:100dvh;overflow:hidden;--paper:#f5f5f2;--surface:#fff;--line:#e4e5df;--ink:#22251f;--muted:#62695b;--subtle:#eeefeb;--lime:#d9f279;--display:Geist,Arial,sans-serif;font-family:Geist,Arial,sans-serif}
+.frame {width:100%;min-height:0;height:calc(100dvh - 24px);grid-template-columns:74px minmax(0,1fr)}
+.sidebar {height:calc(100dvh - 24px);background:#191c19;border-radius:24px 0 0 24px;padding-top:16px}
+.body {border-radius:24px;min-height:0;overflow:auto;background:#f5f5f2}
+.toolbar {height:72px;min-height:72px;padding:0 30px;border-radius:24px 24px 0 0;background:#fff;border-color:#e4e5df}
+.navArea {margin-top:26px}.navLink[aria-current]{background:#d9f279}
+.panel {background:#fff;border-color:#e4e5df;border-radius:18px}
+.content {font-family:Geist,Arial,sans-serif}
+@media(max-width:760px){.workspace.workspace {padding:6px}.frame {height:calc(100dvh - 12px);display:block}.sidebar {height:auto;border-radius:18px 18px 0 0;padding-top:0}.body{border-radius:0 0 18px 18px}.toolbar{height:56px;min-height:56px;padding:0 16px;border-radius:0}}
+
+.notificationButton {display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#62695b}
+.notificationButton:hover {background:#eeefeb}
+.notifications {width:250px;background:white;border:1px solid #e4e5df;color:#22251f;padding:16px;border-radius:14px}
+.notifications strong {font-size:14px}.notifications p {font-size:12px;color:#62695b;margin-top:10px}
+.frame:has(.compassPage) .body {display:flex;flex-direction:column;height:100%;min-height:0;overflow:hidden}
+.frame:has(.compassPage) .toolbar {flex:none}
+.frame:has(.compassPage) .main {flex:1;min-height:0;display:flex;overflow:hidden}
+.compassContent {width:100%;height:100%;max-width:none;padding:0;display:flex;flex-direction:column;gap:0;min-height:0}
+.compassPage {height:100%;min-height:0;display:flex;flex-direction:column}
+@media(max-width:760px){.frame:has(.compassPage) {display:flex;flex-direction:column}.frame:has(.compassPage) .body {flex:1;height:auto}.frame:has(.compassPage) .toolbar {flex-wrap:nowrap}.notificationButton {width:32px;height:32px}}
+
+@media(max-width:760px){.frame:has(.compassPage) .sidebar{width:100%;flex:none}}
+
+/* The workspace surface meets the navigation without exposing the outer frame. */
+.frame:has(.compassPage) {background:#191c19;border-radius:24px}
+.frame:has(.compassPage) .toolbar {height:52px;min-height:52px}
+@media(max-width:760px){.frame:has(.compassPage){border-radius:18px}.frame:has(.compassPage) .toolbar{height:48px;min-height:48px}}
