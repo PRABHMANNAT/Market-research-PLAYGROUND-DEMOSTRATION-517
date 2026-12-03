@@ -3,7 +3,7 @@
 import { useState, useEffect, type ReactNode } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowLeftRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
+import { ArrowLeftRight, ArrowUpRight, Bell, BookOpen, BriefcaseBusiness, ChartColumnIncreasing, ChevronLeft, ChevronRight, ClipboardList, ContactRound, FlaskConical, Handshake, LayoutDashboard, Menu, MessageCircleQuestion, Moon, Radar, ScanSearch, Search, Settings2, Sun, UserRound, X } from "lucide-react"
 import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@/components/ui/command"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
@@ -13,6 +13,9 @@ import { PlaygroundBrand, PlaygroundMark } from "./brand"
 import { SocratesNavIcon } from "./founder-demo/crm-socrates-logo"
 import { PersonAvatar } from "./person-avatar"
 import styles from "./founder-demo/founder-demo.module.css"
+import rail from "./workspace-rail.module.css"
+
+const railPreference = "playground:workspace-rail-expanded"
 
 const founderPages = [
   { title: "Overview", href: routes.dashboard, icon: LayoutDashboard, section: routes.dashboard },
@@ -54,6 +57,7 @@ export function PlaygroundWorkspace({
   const router = useRouter()
   const [searching, setSearching] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [railExpanded, setRailExpanded] = useState(false)
   const founder = workspace === "founder"
   const settings = founder ? "/settings" : "/tester/settings"
   const pages = [
@@ -68,6 +72,10 @@ export function PlaygroundWorkspace({
   const [shortcut, setShortcut] = useState("Ctrl K")
   const mainId = demo ? "founder-demo-main" : "playground-main"
   useEffect(() => {
+    try { setRailExpanded(localStorage.getItem(railPreference) === "true") }
+    catch { /* The rail works without browser storage. */ }
+  }, [])
+  useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut("⌘ K")
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
@@ -78,6 +86,13 @@ export function PlaygroundWorkspace({
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
   }, [])
+  function toggleRail() {
+    const next = !railExpanded
+    setRailExpanded(next)
+    try { localStorage.setItem(railPreference, String(next)) }
+    catch { /* The preference lasts for this visit. */ }
+  }
+
   function navigate(href: string) {
     setSearching(false)
     setMenuOpen(false)
@@ -86,25 +101,35 @@ export function PlaygroundWorkspace({
 
   return <div className={`pg-app pg-crm ${styles.workspace}`}>
     <a className="pg-skip" href={`#${mainId}`}>Skip to content</a>
-    <div className={styles.frame} data-studio={studio || undefined}>
+    <div className={`${styles.frame} ${rail.frame}`} data-studio={studio || undefined} data-rail-expanded={railExpanded}>
       <aside className={styles.sidebar} aria-label="Playground workspace">
         <div className={styles.brandRow}>
-          <Link href={workspaceHome[workspace]} className={styles.compactBrand} aria-label="Playground home"><PlaygroundMark /></Link>
-          <div className={styles.fullBrand}><PlaygroundBrand href={workspaceHome[workspace]} /></div>
+          <Link href={workspaceHome[workspace]} className={`${styles.compactBrand} ${rail.mark}`} aria-label="Playground home"><PlaygroundMark /></Link>
+          <div className={`${styles.fullBrand} ${rail.brand}`}><PlaygroundBrand href={workspaceHome[workspace]} /></div>
           <button className={styles.menuButton} type="button" aria-label={menuOpen ? "Close workspace menu" : "Open workspace menu"} aria-expanded={menuOpen} aria-controls="workspace-nav" onClick={() => setMenuOpen(!menuOpen)}>
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
+        <button
+          type="button"
+          className={rail.toggle}
+          aria-label={railExpanded ? "Collapse navigation" : "Expand navigation"}
+          aria-expanded={railExpanded}
+          aria-controls="workspace-nav"
+          onClick={toggleRail}
+        >
+          {railExpanded ? <ChevronLeft size={14} aria-hidden="true" /> : <ChevronRight size={14} aria-hidden="true" />}
+        </button>
         <div className={styles.navArea} id="workspace-nav" data-open={menuOpen}>
           <nav className={styles.nav} aria-label={founder ? "Founder workspace" : "Tester workspace"}>
-            {primary.map(({ title, href, icon: Icon }) => <Link key={href} href={href} className={styles.navLink} aria-current={href === pathname ? "page" : href === current.section ? "location" : undefined} onClick={() => setMenuOpen(false)}>
+            {primary.map(({ title, href, icon: Icon }) => <Link key={href} href={href} className={`${styles.navLink} ${rail.link}`} aria-current={href === pathname ? "page" : href === current.section ? "location" : undefined} onClick={() => setMenuOpen(false)}>
               <Icon aria-hidden="true" size={20} /><span>{title}</span>
             </Link>)}
           </nav>
           <div className={styles.sidebarFooter}>
-            <Link href={settings} className={styles.navLink} aria-current={pathname === settings ? "page" : undefined} onClick={() => setMenuOpen(false)}><Settings2 size={20} aria-hidden="true" /><span>Settings</span></Link>
+            <Link href={settings} className={`${styles.navLink} ${rail.link}`} aria-current={pathname === settings ? "page" : undefined} onClick={() => setMenuOpen(false)}><Settings2 size={20} aria-hidden="true" /><span>Settings</span></Link>
             <Popover>
-              <PopoverTrigger asChild aria-controls="workspace-options"><button type="button" className={styles.navLink} aria-label="Workspace options"><PersonAvatar avatar={founder ? "vibrent_6" : "vibrent_2"} size={32} /><span>Workspace options</span></button></PopoverTrigger>
+              <PopoverTrigger asChild aria-controls="workspace-options"><button type="button" className={`${styles.navLink} ${rail.link}`} aria-label="Workspace options"><PersonAvatar avatar={founder ? "vibrent_6" : "vibrent_2"} size={32} /><span>Workspace options</span></button></PopoverTrigger>
               <PopoverContent id="workspace-options" className={`pg-crm ${styles.accountPanel}`} align="start" aria-label="Workspace options">
                 <strong>{founder ? company ?? "Swasth MedTech" : "Tester workspace"}</strong>
                 {founder && company === "JobPitch Studio" && <small>Krish Mootoosamy · Founder</small>}
