@@ -1,7 +1,8 @@
 import { audiences, benchTests, candidates, personas, reactions, sampleRounds, scenarios, specialists, type Audience, type BenchmarkId, type BenchTestId, type CampaignMethod, type CandidateId, type PersonaId, type ScenarioId } from "./founder-demo-fixtures"
 import { founderDemoRoutes } from "./routes"
+import type { IndustryId } from "./product-industries"
 
-export type ProductDraft = { name: string; audience: Audience; goal: string }
+export type ProductDraft = { name: string; audience: Audience; goal: string; industry?: IndustryId }
 export type CampaignDraft = { name: string; audience: Audience; method: CampaignMethod; assumption: string; target: number }
 export type CampaignStatus = "draft" | "running" | "completed"
 export type PilotStage = "shortlisted" | "invited" | "confirmed"

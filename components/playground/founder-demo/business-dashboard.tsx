@@ -1,9 +1,11 @@
 "use client"
 
 import { useState, type FormEvent } from "react"
-import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, ArrowUpRight, CheckCheck, ClipboardList, FileSearch, FlaskConical, MessagesSquare, Pencil, Plus, ScanLine, UsersRound } from "lucide-react"
+import { ArrowRight, ArrowUpRight, CheckCheck, ClipboardList, FileSearch, FlaskConical, MessagesSquare, Pencil, Plus, ScanLine } from "lucide-react"
+import { IndustryOptions } from "../industry-options"
+import { IndustryProjectCover } from "./industry-scene"
+import { isIndustryId, productIndustry } from "@/lib/playground/product-industries"
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 import { startupName, evidenceFor, evidenceSources, formatRate, shortDate, productMetrics, type DemoProduct } from "@/lib/playground/founder-demo"
 import { audiences, type Audience } from "@/lib/playground/founder-demo-fixtures"
@@ -20,7 +22,7 @@ import board from "./overview.module.css"
 const newsDate = new Intl.DateTimeFormat("en-AU", { day: "numeric", month: "short", timeZone: "UTC" })
 
 function ProductEditor({ current }: { current?: DemoProduct }) {
-  const { dispatch } = useFounderDemo()
+  const { dispatch, founderIndustry } = useFounderDemo()
   const dialogId = current ? `edit-product-${current.id}` : "new-product"
   const [open, setOpen] = useState(false)
   const [error, setError] = useState("")
@@ -30,6 +32,7 @@ function ProductEditor({ current }: { current?: DemoProduct }) {
     const fields = new FormData(event.currentTarget)
     const name = String(fields.get("name") ?? "").trim()
     const goal = String(fields.get("goal") ?? "").trim()
+    const industry = fields.get("industry")
     if (!name || !goal) {
       setError("Enter a product name and a validation goal.")
       return
@@ -37,7 +40,7 @@ function ProductEditor({ current }: { current?: DemoProduct }) {
     dispatch({
       type: "save-product",
       id: current?.id ?? crypto.randomUUID(),
-      product: { name, goal, audience: fields.get("audience") as Audience },
+      product: { name, goal, audience: fields.get("audience") as Audience, industry: isIndustryId(industry) ? industry : undefined },
     })
     setOpen(false)
   }
@@ -64,6 +67,12 @@ function ProductEditor({ current }: { current?: DemoProduct }) {
             </select>
           </div>
           <div className={styles.field}>
+            <label htmlFor="demo-product-industry">Industry</label>
+            <select id="demo-product-industry" name="industry" defaultValue={current ? current.industry : founderIndustry}>
+              <IndustryOptions emptyLabel="Use target audience" />
+            </select>
+          </div>
+          <div className={styles.field}>
             <label htmlFor="demo-product-goal">Validation goal</label>
             <textarea id="demo-product-goal" name="goal" defaultValue={current?.goal} rows={3} maxLength={240} required />
           </div>
@@ -83,6 +92,7 @@ function Print({ name, className }: { name: string; className?: string }) {
 
 export function BusinessDashboard() {
   const { product } = useFounderDemo()
+  const industry = productIndustry(product)
   const metrics = productMetrics(product)
   const evidence = evidenceFor(product)
   const stats = [
@@ -122,16 +132,7 @@ export function BusinessDashboard() {
             <h2>Current project</h2>
             <ProductEditor current={product} />
           </header>
-          <div className={board.cover} data-hiring={product.audience === "hiring" || undefined}>
-            <div className={board.coverText}>
-              <span><UsersRound size={14} aria-hidden="true" />{audiences[product.audience]}</span>
-              <h3>{product.name}</h3>
-              <p>{product.goal}</p>
-            </div>
-            {product.id === "home-monitoring-kit"
-              ? <Image className={board.kit} src="/playground/overview/field-kit.svg" alt="" width={320} height={228} unoptimized />
-              : <Print name="notebook" className={board.kit} />}
-          </div>
+          <IndustryProjectCover industry={industry} title={product.name} description={product.goal} />
           <nav className={board.shortcuts} aria-label="Project tools">
             <Link href={routes.sandbox}><span className={board.toolIcon}><FlaskConical size={18} /></span><span>Sherlock Sandbox</span><ArrowUpRight size={14} /></Link>
             <Link href={routes.campaigns}><span className={board.toolIcon}><ClipboardList size={18} /></span><span>Validation campaigns</span><ArrowUpRight size={14} /></Link>

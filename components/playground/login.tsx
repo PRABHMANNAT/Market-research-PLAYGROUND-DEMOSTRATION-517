@@ -6,6 +6,8 @@ import Link from "next/link"
 import { ArrowLeft, ArrowRight, LoaderCircle } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { workspaceHome, type Workspace } from "@/lib/playground/routes"
+import { isIndustryId } from "@/lib/playground/product-industries"
+import { IndustryOptions } from "./industry-options"
 import { PlaygroundBrand } from "./brand"
 import { ThemeButton } from "./workspace-shell"
 
@@ -151,11 +153,16 @@ function SupabaseLogin({ workspace, destination, callbackFailed }: {
     try {
       const client = createClient()
       if (creating) {
+        const industry = form.get("industry")
         const { data, error: authError } = await client.auth.signUp({
           email,
           password,
           options: {
-            data: { role: workspace === "founder" ? "recruiter" : "student", full_name: String(form.get("name") ?? "").trim() },
+            data: {
+              role: workspace === "founder" ? "recruiter" : "student",
+              full_name: String(form.get("name") ?? "").trim(),
+              ...(workspace === "founder" && isIndustryId(industry) ? { industry } : {}),
+            },
             emailRedirectTo: callbackUrl(),
           },
         })
@@ -183,6 +190,9 @@ function SupabaseLogin({ workspace, destination, callbackFailed }: {
       <EmailDivider />
       <form className="pg-form" onSubmit={submitEmail} key={String(creating)}>
         {creating && <label>Full name<input name="name" type="text" autoComplete="name" maxLength={100} required /></label>}
+        {creating && workspace === "founder" && <label>Industry
+          <select name="industry"><IndustryOptions emptyLabel="Select your industry (optional)" /></select>
+        </label>}
         <label>Email<input name="email" type="email" autoComplete="username" maxLength={254} required /></label>
         <label>Password<input name="password" type="password" autoComplete={creating ? "new-password" : "current-password"} minLength={creating ? 6 : undefined} required /></label>
         {error && <p className="pg-form-error" role="alert">{error}</p>}

@@ -1,0 +1,91 @@
+.scene {
+  display: grid;
+  width: 100%;
+  max-height: 218px;
+  max-width: 240px;
+  justify-self: center;
+  place-items: center;
+  padding: 4px;
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 208px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .art {
+    animation: scene-arrive .62s cubic-bezier(.22,.73,.29,1);
+    transition: transform .23s ease-out;
+  }
+  .scene:hover .art { transform: translateY(-2px) scale(1.025); }
+
+  .movement {
+    animation-delay: var(--beat-delay);
+    animation-duration: var(--beat-duration);
+    animation-fill-mode: backwards;
+    animation-timing-function: cubic-bezier(.22,.76,.27,1);
+    transform-box: view-box;
+  }
+  .movement[data-movement="place"] { animation-name: part-place; }
+  .movement[data-movement="swing"],
+  .movement[data-movement="rotate"] { animation-name: part-turn; }
+  .movement[data-movement="light"] { animation-name: part-light; }
+  .movement[data-movement="drift"] { animation-name: part-drift; }
+
+  .signal,
+  .beat:is([data-beat="score"], [data-beat="transfer"], [data-beat="seal"]) {
+    stroke-dasharray: 1;
+    animation: line-trace .88s .66s ease-in-out backwards;
+  }
+  .beat[data-beat="seal"] { animation-delay: .86s; }
+  .beat[data-beat="candidate"] { animation: candidate-settle .7s .15s cubic-bezier(.2,.75,.25,1) backwards; }
+  .beat[data-beat="card"] { animation: card-feed .85s .2s cubic-bezier(.2,.7,.3,1) backwards; }
+  .beat[data-beat="shield"] { animation: shield-lock .78s .18s cubic-bezier(.22,.76,.27,1) backwards; }
+
+  @keyframes scene-arrive {
+    from { opacity: .55; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes part-place {
+    from { transform: translate(var(--from-x),var(--from-y)) rotate(var(--turn)); opacity: .32; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes part-turn {
+    from { transform: translate(var(--from-x),var(--from-y)) rotate(var(--turn)); opacity: .58; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes part-light {
+    0% { opacity: .22; }
+    58% { opacity: 1; }
+    73% { opacity: .68; }
+    100% { opacity: 1; }
+  }
+  @keyframes part-drift {
+    from { transform: translate(0, calc(var(--from-y) * -.6)); opacity: 0; }
+    64% { transform: translate(0, var(--from-y)); opacity: .85; }
+    to { transform: none; opacity: 1; }
+  }
+  @keyframes line-trace {
+    from { opacity: .12; stroke-dashoffset: 1; }
+    72%, to { opacity: 1; stroke-dashoffset: 0; }
+  }
+
+  @keyframes candidate-settle {
+    from { transform: translate(-6px, -9px); opacity: .38; }
+    to { transform: translate(0); opacity: 1; }
+  }
+  @keyframes card-feed {
+    from { transform: translate(14px, 8px); opacity: .28; }
+    75% { transform: translate(-2px, -.8px); opacity: 1; }
+    to { transform: translate(0); opacity: 1; }
+  }
+  @keyframes shield-lock {
+    from { transform: translateY(-9px); opacity: .32; }
+    72% { transform: translateY(1px); opacity: 1; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+}

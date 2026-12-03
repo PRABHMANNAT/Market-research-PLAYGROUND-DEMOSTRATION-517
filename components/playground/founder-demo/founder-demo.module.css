@@ -62,14 +62,77 @@
 .crumb { color: var(--muted); font-size: .8125rem; }
 .crumb strong, .crumb h1 { color: var(--ink); font: 600 .8125rem/1.3 var(--display); letter-spacing: -.015em; }
 .toolbarActions { gap: 12px; }
-.searchTrigger, .selectWrap select { min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .8rem; cursor: pointer; }
+.searchTrigger { min-height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-size: .8rem; cursor: pointer; }
 .searchTrigger { padding: 0 10px; color: var(--muted); }
-.searchTrigger:hover, .selectWrap select:hover { border-color: var(--control); }
+.searchTrigger:hover { border-color: var(--control); }
 .searchTrigger kbd { font: 500 .65rem/1.4 var(--display); background: var(--subtle); padding: 2px 5px; border-radius: 3px; }
-.selectWrap { position: relative; color: var(--muted); min-width: 0; }
-.selectWrap select { display: block; max-width: 240px; width: 100%; padding: 8px 32px 8px 36px; appearance: none; color: var(--ink); font-weight: 600; text-overflow: ellipsis; }
-.selectWrap svg { position: absolute; top: 50%; left: 12px; transform: translateY(-50%); pointer-events: none; }
-.selectWrap svg:last-child { left: auto; right: 12px; }
+.productTrigger {
+  justify-content: flex-start;
+  gap: 8px;
+  width: clamp(170px, 22vw, 216px);
+  min-width: 0;
+  min-height: 38px;
+  padding: 3px 9px 3px 5px;
+  border: 1px solid #dce3d7;
+  border-radius: 9px;
+  background: #fafbf8;
+  color: var(--ink);
+  font: 600 .8rem/1.25 var(--display);
+  box-shadow: 0 1px 2px #2638240a;
+  transition: background .16s ease, border-color .16s ease;
+}
+.productTrigger:hover, .productTrigger[data-state="open"] {
+  border-color: #a6b899;
+  background: #f1f5ec;
+}
+.productTrigger > [data-slot="select-value"] { min-width: 0; }
+.productName { display: block; overflow: hidden; text-overflow: ellipsis; }
+.productTrigger > svg:last-child { flex: none; margin-left: auto; color: var(--muted); transition: transform .16s ease; }
+.productTrigger[data-state="open"] > svg:last-child { transform: rotate(180deg); }
+.productMark {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 31px;
+  height: 31px;
+  border-radius: 8px;
+  background: #eaf1dc;
+  color: #4b6636;
+}
+.productMark svg { color: inherit; }
+.productTrigger .productMark { width: 26px; height: 26px; border-radius: 6px; }
+.productMark[data-industry-family="hiring"] { background: #f0e9db; color: #765b35; }
+.productMark[data-industry-family="careers"] { background: #e4edf3; color: #3b637b; }
+.productMark[data-industry-family="consumer"] { background: #e1eeea; color: #3d6d60; }
+.productMark[data-industry-family="logistics"] { background: #e9e7f0; color: #625577; }
+.productMenu {
+  width: min(280px, calc(100vw - 24px));
+  max-width: var(--radix-select-content-available-width);
+  padding: 3px;
+  border: 1px solid var(--pg-line);
+  border-radius: 14px;
+  background: var(--pg-surface);
+  color: var(--pg-ink);
+  box-shadow: 0 12px 30px #1d2a2030, 0 2px 5px #1d2a2014;
+  font-family: Geist, var(--font-inter), Arial, sans-serif;
+}
+.productMenuLabel { padding: 5px 8px 7px; color: var(--pg-muted); font-size: .72rem; font-weight: 600; }
+.productItem {
+  min-height: 48px;
+  padding: 6px 30px 6px 7px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.productItem[data-state="checked"] { background: var(--tint); color: var(--pg-ink); }
+.productItem[data-highlighted] { background: var(--pg-note); color: var(--pg-ink); outline: 1px solid var(--pg-control); outline-offset: -1px; }
+.productItem > span:last-child { min-width: 0; gap: 9px; }
+.productItem > span:first-child svg { color: var(--pg-accent); }
+.productItemCopy { display: grid; gap: 2px; min-width: 0; line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
+.productItemCopy strong { font-size: .8125rem; font-weight: 650; }
+.productItemCopy small { color: var(--pg-muted); font-size: .7rem; }
+@media (prefers-reduced-motion: reduce) {
+  .productMenu { animation: none; }
+}
 
 .main { min-width: 0; outline: none; }
 .content {
@@ -488,7 +551,7 @@
   .toolbar { padding: 8px 16px; min-height: 52px; }
   .crumb > span, .crumb > svg, .searchTrigger > span, .searchTrigger kbd { display: none; }
   .toolbarActions { gap: 6px; }
-  .selectWrap select { max-width: clamp(126px,40vw,220px); }
+  .productTrigger { max-width: clamp(140px, 50vw, 220px); }
   .searchTrigger { width: 38px; justify-content: center; }
 }
 @media (max-width: 720px) {
@@ -508,7 +571,7 @@
   .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .metrics > div:nth-child(odd) { border-left: 0; }
   .metrics > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
-  .selectWrap select { width: clamp(148px, 50vw, 208px); }
+  .productTrigger { gap: 6px; width: clamp(148px, 50vw, 208px); }
   .detailHeading > .status, .quoteHeader > .status { grid-column: 2; }
   .evidenceRow:has(.iconButton) { grid-template-columns: auto minmax(0, 1fr) 36px; }
   .evidenceRow:has(.iconButton) .rowDate { grid-column: 2; grid-row: 2; }
@@ -555,7 +618,6 @@
 
 @media (max-width: 760px) {
   .frame[data-studio] .toolbar { flex-wrap: wrap; gap: 4px 8px; padding-block: 4px; }
-  .frame[data-studio] .selectWrap select { max-width: 100%; }
   .sandboxStudio { grid-template-columns: minmax(0,1fr); }
 }
 
@@ -630,8 +692,8 @@
 
 /* The workspace surface meets the navigation without exposing the outer frame. */
 
-.frame:has(.compassPage) .searchTrigger,.frame:has(.compassPage) .selectWrap select {border-color:#e0e7dc;border-radius:9px;background:#fafbf8;transition:background .16s,border-color .16s}
-.frame:has(.compassPage) .searchTrigger:hover,.frame:has(.compassPage) .selectWrap select:hover {background:#f0f5ea;border-color:#b8cbae}
+.frame:has(.compassPage) .searchTrigger {border-color:#e0e7dc;border-radius:9px;background:#fafbf8;transition:background .16s,border-color .16s}
+.frame:has(.compassPage) .searchTrigger:hover {background:#f0f5ea;border-color:#b8cbae}
 .frame:has(.compassPage) .notificationButton {border:1px solid #e0e7dc;background:#fafbf8;border-radius:10px;color:#52634e}
 .frame:has(.compassPage) .notificationButton:hover {background:#edf4e7;border-color:#b8cbae;color:#344d34}
 
