@@ -5,7 +5,30 @@
 .workspace { display:flex; flex:1; flex-direction:column; min-height:0; min-width:0; padding:0; color:var(--ink); }
 .paneHead,.paneHead h2,.briefProgress,.speaker,.detailActions,.detailActions :is(a,button),.pagination,.back,.completed,.completed button,.mobileTabs button,.backToBrief { display:flex; align-items:center; }
 .chatBrand {display:flex;align-items:center;gap:10px;}
-.logo {display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#2c4335;background:#daecac;}
+.logo {
+  position:relative;
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:38px;
+  height:38px;
+  border:1px solid #344d3a;
+  border-radius:10px;
+  background:#23382b;
+  color:#e2f2bc;
+  overflow:hidden;
+}
+.logoDial {
+  position:absolute;
+  inset:5px;
+  border:1px solid #718963;
+  border-top-color:#c6e98d;
+  border-radius:50%;
+  animation:sherlock-dial 1.25s cubic-bezier(.2,.7,.3,1) both;
+}
+.logo svg {position:relative}
+.logo[data-scanning] .logoDial,.chatBrand:hover .logoDial {animation:sherlock-dial 2.4s linear infinite}
+@keyframes sherlock-dial {to {transform:rotate(360deg)}}
 .paneHead .chatBrand h2 {font:700 1.3rem/1.05 var(--headline);letter-spacing:-.055em;}
 .chatBrand small {display:block;color:var(--muted);font-size:.69rem;margin-top:2px;}
 .paneHead .mobileExit {display:none;}
@@ -180,4 +203,35 @@
 }
 @media(prefers-reduced-motion:reduce) {
   .workspace *, .dialog * {animation:none!important;transition:none!important;}
+}
+
+.scannerTitle strong {font-variant-numeric:tabular-nums}
+.coverage {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:5px 12px;
+  padding:8px 10px;
+  margin-top:8px;
+  border:1px solid var(--scanner-line);
+  border-radius:8px;
+  background:#1c3028;
+}
+.coverage h3 {color:var(--scanner-muted);font-size:.69rem;font-weight:550}
+.coverage dl {display:flex;gap:14px;margin:0}
+.coverage dl div {display:flex;flex-direction:row-reverse;align-items:baseline;gap:5px}
+.coverage dt {color:var(--scanner-muted);font-size:.69rem}
+.coverage dd {color:var(--scanner-ink);margin:0;font-size:.79rem;font-weight:650;font-variant-numeric:tabular-nums}
+.preview[data-state="idle"] .pressArt::after {
+  content:"";
+  position:absolute;
+  inset:16% 4%;
+  border:1px solid #76958045;
+  border-radius:12px;
+  pointer-events:none;
+}
+@media(max-height:680px) {
+  .preview[data-state="running"] .pressArt {height:74px}
+  .capture {min-height:54px;padding-block:6px}
 }

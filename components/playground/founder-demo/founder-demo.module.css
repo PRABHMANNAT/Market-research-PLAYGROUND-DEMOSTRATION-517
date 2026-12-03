@@ -527,7 +527,7 @@
 .sandboxStudio { display: grid; gap: 12px; }
 @media (min-width: 761px) {
   .frame[data-studio] { max-width: none; column-gap: 0; padding-right: 0; }
-  .frame[data-studio] .body { display: flex; flex-direction: column; height: 100dvh; min-height: 0; }
+  .frame[data-studio] .body { display: flex; flex-direction: column; height: 100%; min-height: 0; }
   .frame[data-studio] .toolbar { flex: none; }
   .frame[data-studio] .main { flex: 1; min-height: 0; }
   .frame[data-studio] .content { display: flex; flex-direction: column; width: 100%; height: 100%; max-width: none; padding: 0; gap: 0; overflow: auto; }
@@ -539,7 +539,7 @@
 }
 
 @media (max-width: 760px) {
-  .frame[data-studio] .toolbar { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+  .frame[data-studio] .toolbar { flex-wrap: wrap; gap: 4px 8px; padding-block: 4px; }
   .frame[data-studio] .selectWrap select { max-width: 100%; }
   .sandboxStudio { grid-template-columns: minmax(0,1fr); }
 }
@@ -550,7 +550,7 @@
 .frame:has([data-sherlock][data-expanded]) .toolbar {display:none;}
 .frame:has([data-sherlock][data-expanded]) > .body {flex:1;border-radius:0;}
 @media(max-width:760px) {
-  .frame:has([data-sherlock]) {display:flex;flex-direction:column;height:100dvh;min-height:0;}
+  .frame:has([data-sherlock]) {display:flex;flex-direction:column;min-height:0;}
   .frame:has([data-sherlock]) .sidebar {align-self:stretch;flex:none;}
   .frame:has([data-sherlock]) .body {display:flex;flex-direction:column;flex:1;min-height:0;}
   .frame:has([data-sherlock]) .toolbar {flex:none;}
@@ -570,14 +570,22 @@
 
 /* Shared frame dimensions and palette from the Playground CRM shell. */
 .workspace.workspace {background:#dadcd5;padding:12px;height:100dvh;overflow:hidden;--paper:#f5f5f2;--surface:#fff;--line:#e4e5df;--ink:#22251f;--muted:#62695b;--subtle:#eeefeb;--lime:#d9f279;--display:Geist,Arial,sans-serif;font-family:Geist,Arial,sans-serif}
-.frame {width:100%;min-height:0;height:calc(100dvh - 24px);grid-template-columns:74px minmax(0,1fr)}
-.sidebar {height:calc(100dvh - 24px);background:#191c19;border-radius:24px 0 0 24px;padding-top:16px}
+.frame {
+  --workspace-sidebar: #191c19;
+  width: 100%;
+  min-height: 0;
+  height: calc(100dvh - 24px);
+  grid-template-columns: 74px minmax(0, 1fr);
+  background: var(--workspace-sidebar);
+  border-radius: 24px;
+}
+.sidebar {height:calc(100dvh - 24px);background:var(--workspace-sidebar);border-radius:24px 0 0 24px;padding-top:16px}
 .body {border-radius:24px;min-height:0;overflow:auto;background:#f5f5f2}
-.toolbar {height:72px;min-height:72px;padding:0 30px;border-radius:24px 24px 0 0;background:#fff;border-color:#e4e5df}
+.toolbar {height:52px;min-height:52px;padding:0 24px;border-radius:24px 24px 0 0;background:#fff;border-color:#e4e5df}
 .navArea {margin-top:26px}.navLink[aria-current]{background:#d9f279}
 .panel {background:#fff;border-color:#e4e5df;border-radius:18px}
 .content {font-family:Geist,Arial,sans-serif}
-@media(max-width:760px){.workspace.workspace {padding:6px}.frame {height:calc(100dvh - 12px);display:block}.sidebar {height:auto;border-radius:18px 18px 0 0;padding-top:0}.body{border-radius:0 0 18px 18px}.toolbar{height:56px;min-height:56px;padding:0 16px;border-radius:0}}
+@media(max-width:760px){.workspace.workspace {padding:6px}.frame {height:calc(100dvh - 12px);display:block;border-radius:18px}.sidebar {height:auto;border-radius:18px 18px 0 0;padding-top:0}.body{border-radius:0 0 18px 18px}.toolbar{height:auto;min-height:48px;padding:4px 16px;border-radius:0}}
 
 .notificationButton {display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#62695b}
 .notificationButton:hover {background:#eeefeb}
@@ -593,11 +601,33 @@
 @media(max-width:760px){.frame:has(.compassPage) .sidebar{width:100%;flex:none}}
 
 /* The workspace surface meets the navigation without exposing the outer frame. */
-.frame:has(.compassPage) {background:#191c19;border-radius:24px}
-.frame:has(.compassPage) .toolbar {height:52px;min-height:52px}
-@media(max-width:760px){.frame:has(.compassPage){border-radius:18px}.frame:has(.compassPage) .toolbar{height:48px;min-height:48px}}
 
 .frame:has(.compassPage) .searchTrigger,.frame:has(.compassPage) .selectWrap select {border-color:#e0e7dc;border-radius:9px;background:#fafbf8;transition:background .16s,border-color .16s}
 .frame:has(.compassPage) .searchTrigger:hover,.frame:has(.compassPage) .selectWrap select:hover {background:#f0f5ea;border-color:#b8cbae}
 .frame:has(.compassPage) .notificationButton {border:1px solid #e0e7dc;background:#fafbf8;border-radius:10px;color:#52634e}
 .frame:has(.compassPage) .notificationButton:hover {background:#edf4e7;border-color:#b8cbae;color:#344d34}
+
+:global(html):has(.dashboardContent),
+.body:has(.dashboardContent) {
+  scrollbar-width: none;
+}
+
+:global(html):has(.dashboardContent)::-webkit-scrollbar,
+.body:has(.dashboardContent)::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .frame:has(.dashboardContent) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .frame:has(.dashboardContent) .sidebar {
+    align-self: stretch;
+  }
+
+  .body:has(.dashboardContent) {
+    flex: 1;
+  }
+}

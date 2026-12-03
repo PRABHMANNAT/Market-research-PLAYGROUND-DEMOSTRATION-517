@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react"
-import { ArrowRight, ArrowUp, Check, ChevronRight, CircleDot, Cpu, MessagesSquare, Minimize2, RotateCcw, Scale, ScanLine, Stethoscope, Telescope } from "lucide-react"
+import { ArrowRight, ArrowUp, Check, ChevronRight, CircleDot, Cpu, MessagesSquare, Minimize2, RotateCcw, Scale, ScanLine, Search, Stethoscope, Telescope } from "lucide-react"
 import { directory, focusLabels, makeSearch, questions, readFocus, type SearchFocus } from "@/lib/playground/sherlock-recruitment"
 import { ProfileExplorer, useDirectoryScan } from "./network-scan"
 import { NetworkDirectory, type DirectoryPanel } from "./network-directory"
@@ -166,7 +166,10 @@ export function SherlockRecruitment() {
     </div>
     <div className={css.layout}>
       <section className={css.chat} aria-labelledby="sherlock-chat-heading">
-        <header className={css.paneHead}><div className={css.chatBrand}><span className={css.logo}><Telescope size={19}/></span>
+        <header className={css.paneHead}><div className={css.chatBrand}><span className={css.logo} data-scanning={running || undefined} aria-hidden="true">
+          <span className={css.logoDial}/>
+          <Search size={17} strokeWidth={1.8}/>
+        </span>
           <div><h2 id="sherlock-chat-heading">Sherlock</h2><small>Search brief</small></div></div>
           {expanded && <button className={css.mobileExit} aria-label="Exit full screen" onClick={expand}><Minimize2 size={16}/></button>}
           {step>0 && <button title="Start a new search" aria-label="Start a new search" onClick={reset}><RotateCcw size={15}/></button>}</header>

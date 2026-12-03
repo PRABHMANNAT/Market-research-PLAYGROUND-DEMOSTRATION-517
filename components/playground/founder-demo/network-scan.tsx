@@ -138,6 +138,8 @@ export function ProfileExplorer({ scan, running, ready, title, city, skip, repla
   const percentage = Math.floor(100 * scan.count / directory.length)
   const capture = scan.capture
   const state = ready ? "complete" : running ? "running" : "idle"
+  const reviewedCount = format(scan.count)
+  const directoryCount = format(directory.length)
   const caption = ready ? format(scan.hits) + (scan.hits === 1 ? " match" : " matches") + (city ? " in " + city : " for your brief") :
     running ? "Checking roles and experience" : "Ready for your brief"
   return <section className={css.preview} aria-label="Profile scanner" data-state={state} data-live={running || undefined}>
@@ -147,9 +149,19 @@ export function ProfileExplorer({ scan, running, ready, title, city, skip, repla
           <button type="button" onClick={expand} aria-pressed={expanded} aria-label={expanded ? "Exit full screen" : "Enter full screen"} title={expanded ? "Exit full screen" : "Enter full screen"}>
             {expanded ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button></div></div>
       <div className={css.heroBody}>
-        <div><h2><strong>{format(directory.length)}</strong> profiles</h2><p>Find the people relevant to your startup.</p></div>
+        <div className={css.scannerTitle}>
+          <h2><strong>{directoryCount}</strong> profiles</h2>
+          <p>{running ? "Comparing roles and experience with your brief." : "Search the profile directory against your brief."}</p>
+        </div>
         <div className={css.pressArt}><ScanPress state={state} capture={capture?.person.id}/></div>
       </div>
+      {!ready && <section className={css.coverage} aria-label="Demo coverage">
+        <h3>Demo coverage targets</h3>
+        <dl>
+          <div><dt>Startups</dt><dd>300,000</dd></div>
+          <div><dt>People</dt><dd>10,780</dd></div>
+        </dl>
+      </section>}
     </header>
     <div className={css.explorerBar}>
       <div><ListFilter size={15}/><h3>{ready ? title : running ? "Scanning profiles" : "Recruitment brief"}</h3></div>
@@ -174,8 +186,8 @@ export function ProfileExplorer({ scan, running, ready, title, city, skip, repla
       {!scan.hits && <p className={css.noMatches}>Try a broader role or leave the city out of your next brief.</p>}
     </div>}
     <footer className={css.explorerFoot}>
-      <span>{running ? format(scan.count) + " / " + format(directory.length) + " reviewed" : caption}</span>
-      {running ? <b>{format(scan.hits)} matched</b> : ready ? <><b className={css.reviewTotal}>{format(scan.count)} reviewed</b>
+      <span>{running ? reviewedCount + " / " + directoryCount + " reviewed" : caption}</span>
+      {running ? <b>{format(scan.hits)} matched</b> : ready ? <><b className={css.reviewTotal}>{reviewedCount} reviewed</b>
         <button className={css.replayScan} aria-label="Replay scan" title="Replay scan" onClick={replay}><RotateCcw size={14}/><span>Replay</span></button>
         <button className={css.backToBrief} onClick={back}><MessagesSquare size={14}/> Return to brief</button></> : null}
     </footer>
