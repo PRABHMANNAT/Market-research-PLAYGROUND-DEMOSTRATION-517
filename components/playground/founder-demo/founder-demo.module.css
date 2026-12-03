@@ -595,12 +595,25 @@
   border-radius: 24px;
 }
 .sidebar {height:calc(100dvh - 24px);background:var(--workspace-sidebar);border-radius:24px 0 0 24px;padding-top:16px}
-.body {border-radius:24px;min-height:0;overflow:auto;background:#f5f5f2}
+.body {
+  position: relative;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior-y: contain;
+  border-radius: 24px;
+  background: #f5f5f2;
+}
 .toolbar {height:52px;min-height:52px;padding:0 24px;border-radius:24px 24px 0 0;background:#fff;border-color:#e4e5df}
 .navArea {margin-top:26px}.navLink[aria-current]{background:#d9f279}
 .panel {background:#fff;border-color:#e4e5df;border-radius:18px}
 .content {font-family:Geist,Arial,sans-serif}
-@media(max-width:760px){.workspace.workspace {padding:6px}.frame {height:calc(100dvh - 12px);display:block;border-radius:18px}.sidebar {height:auto;border-radius:18px 18px 0 0;padding-top:0}.body{border-radius:0 0 18px 18px}.toolbar{height:auto;min-height:48px;padding:4px 16px;border-radius:0}}
+@media (max-width: 760px) {
+  .workspace.workspace { padding: 6px; }
+  .frame { display: flex; flex-direction: column; height: calc(100dvh - 12px); border-radius: 18px; }
+  .sidebar { align-self: stretch; flex: none; height: auto; border-radius: 18px 18px 0 0; padding-top: 0; }
+  .body { flex: 1; border-radius: 0 0 18px 18px; }
+  .toolbar { height: auto; min-height: 48px; padding: 4px 16px; border-radius: 0; }
+}
 
 .notificationButton {display:grid;place-items:center;width:38px;height:38px;border-radius:10px;color:#62695b}
 .notificationButton:hover {background:#eeefeb}
@@ -622,27 +635,10 @@
 .frame:has(.compassPage) .notificationButton {border:1px solid #e0e7dc;background:#fafbf8;border-radius:10px;color:#52634e}
 .frame:has(.compassPage) .notificationButton:hover {background:#edf4e7;border-color:#b8cbae;color:#344d34}
 
-:global(html):has(.dashboardContent),
 .body:has(.dashboardContent) {
   scrollbar-width: none;
 }
 
-:global(html):has(.dashboardContent)::-webkit-scrollbar,
 .body:has(.dashboardContent)::-webkit-scrollbar {
   display: none;
-}
-
-@media (max-width: 760px) {
-  .frame:has(.dashboardContent) {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .frame:has(.dashboardContent) .sidebar {
-    align-self: stretch;
-  }
-
-  .body:has(.dashboardContent) {
-    flex: 1;
-  }
 }
