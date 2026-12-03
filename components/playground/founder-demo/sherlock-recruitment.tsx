@@ -168,15 +168,15 @@ export function SherlockRecruitment() {
       <section className={css.chat} aria-labelledby="sherlock-chat-heading">
         <header className={css.paneHead}><div className={css.chatBrand}><span className={css.logo} data-scanning={running || undefined} aria-hidden="true">
           <span className={css.logoDial}/>
-          <Search size={17} strokeWidth={1.8}/>
+          <Search size={15} strokeWidth={1.7}/>
         </span>
           <div><h2 id="sherlock-chat-heading">Sherlock</h2><small>Search brief</small></div></div>
           {expanded && <button className={css.mobileExit} aria-label="Exit full screen" onClick={expand}><Minimize2 size={16}/></button>}
           {step>0 && <button title="Start a new search" aria-label="Start a new search" onClick={reset}><RotateCcw size={15}/></button>}</header>
         <div className={css.transcript} ref={transcript} role="log" aria-live="polite" aria-label="Sherlock conversation">
           {!step ? <div className={css.welcome}>
-            <h3>Who should we <br/>look for?</h3><p>Describe the person you need for <strong>{product.name}</strong>, or start with a specialty.</p>
-            <div className={css.starters}>{starters.map(({text,label,icon:Icon})=><button key={text} disabled={!loaded} onClick={()=>send(text)}><Icon size={17}/>{label}<ChevronRight size={14}/></button>)}</div>
+            <h3>Who should we look for?</h3><p>Tell Sherlock who you need for <strong>{product.name}</strong>.</p>
+            <div className={css.starters}>{starters.map(({text,label,icon:Icon})=><button key={text} disabled={!loaded} onClick={()=>send(text)}><span className={css.starterIcon}><Icon size={15} aria-hidden="true"/></span>{label}<ChevronRight size={13} aria-hidden="true"/></button>)}</div>
           </div> : allQuestions.slice(0,step+1).map((q,i)=><div className={css.turn} key={q}><span className={css.speaker}><CircleDot size={12}/> Sherlock</span>
             <p>{q}</p>{answers[i] && <div className={css.reply}><span className="sr-only">You said. </span>{answers[i]}</div>}</div>)}
           {step===3 && <div className={css.turn}><span className={css.speaker}><CircleDot size={12}/> Sherlock</span>
@@ -192,7 +192,7 @@ export function SherlockRecruitment() {
             <form onSubmit={submit}><label className="sr-only" htmlFor="sherlock-reply">Your reply to Sherlock</label>
               <input id="sherlock-reply" ref={input} maxLength={280} value={draft} onChange={e=>setDraft(e.target.value)} disabled={running}
                 placeholder={running ? "Scanning the directory…" : step ? "Write a reply…" : "Describe your ideal tester…"}/>
-              <button aria-label="Send reply" type="submit" disabled={!draft.trim() || running || !loaded}><ArrowUp size={18}/></button></form>}
+              <button aria-label="Send reply" type="submit" disabled={!draft.trim() || running || !loaded}><ArrowUp size={16} aria-hidden="true"/></button></form>}
           <div className={css.briefProgress}><span>{step===3 ? "Brief complete" : "Brief · " + (step+1) + " of 3"}</span><i>{[0,1,2].map(i=><b key={i} data-done={step>i || undefined}/>)}</i></div>
         </div>
       </section>

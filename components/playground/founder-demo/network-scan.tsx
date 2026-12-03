@@ -142,12 +142,9 @@ export function ProfileExplorer({ scan, running, ready, title, city, skip, repla
   const directoryCount = format(directory.length)
   const caption = ready ? format(scan.hits) + (scan.hits === 1 ? " match" : " matches") + (city ? " in " + city : " for your brief") :
     running ? "Checking roles and experience" : "Ready for your brief"
-  return <section className={css.preview} aria-label="Profile scanner" data-state={state} data-live={running || undefined}>
+  return <section className={css.preview} aria-label="Profile scanner" data-state={state}>
     <header className={css.explorerHead}>
-      <div className={css.explorerTop}><span><ScanLine size={16}/> Profile scanner</span>
-        <div className={css.scannerControls}><span className={css.scanStatus}><i/>{ready ? "Complete" : running ? "Scanning" : "Standby"}</span>
-          <button type="button" onClick={expand} aria-pressed={expanded} aria-label={expanded ? "Exit full screen" : "Enter full screen"} title={expanded ? "Exit full screen" : "Enter full screen"}>
-            {expanded ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}</button></div></div>
+      <div className={css.explorerTop}><ScanLine size={16} aria-hidden="true"/> Profile scanner</div>
       <div className={css.heroBody}>
         <div className={css.scannerTitle}>
           <h2><strong>{directoryCount}</strong> profiles</h2>
@@ -165,9 +162,14 @@ export function ProfileExplorer({ scan, running, ready, title, city, skip, repla
     </header>
     <div className={css.explorerBar}>
       <div><ListFilter size={15}/><h3>{ready ? title : running ? "Scanning profiles" : "Recruitment brief"}</h3></div>
-      {running ? <button onClick={skip}>Show results <ChevronsRight size={15}/></button> :
-        ready ? <button onClick={()=>open()}>All matches <ArrowRight size={14}/></button> :
-        example ? <button onClick={example}><Play size={13}/> Run example</button> : <button onClick={back}>Continue brief <ArrowRight size={14}/></button>}
+      <div className={css.explorerActions}>
+        {running ? <button onClick={skip}>Show results <ChevronsRight size={15}/></button> :
+          ready ? <button onClick={()=>open()}>All matches <ArrowRight size={14}/></button> :
+          example ? <button onClick={example}><Play size={13}/> Run example</button> : <button onClick={back}>Continue brief <ArrowRight size={14}/></button>}
+        <button type="button" className={css.expandScanner} onClick={expand} aria-label={expanded ? "Exit full screen" : "Enter full screen"} title={expanded ? "Exit full screen" : "Enter full screen"}>
+          {expanded ? <Minimize2 size={15} aria-hidden="true"/> : <Maximize2 size={15} aria-hidden="true"/>}
+        </button>
+      </div>
     </div>
     <div className={css.progress} aria-hidden="true"><i style={{transform:`scaleX(${percentage/100})`}}/></div>
     <p className="sr-only" role="status">{caption}</p>
