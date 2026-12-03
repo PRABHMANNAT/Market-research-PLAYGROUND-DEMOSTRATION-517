@@ -19,7 +19,7 @@ const railPreference = "playground:workspace-rail-expanded"
 
 const founderPages = [
   { title: "Overview", href: routes.dashboard, icon: LayoutDashboard, section: routes.dashboard },
-  { title: "Sherlock Sandbox", href: routes.sandbox, icon: FlaskConical, section: routes.sandbox },
+  { title: "Simulation", href: routes.sandbox, icon: FlaskConical, section: routes.sandbox },
   { title: "Pilot recruitment", href: routes.pilots, icon: ScanSearch, section: routes.pilots },
   { title: "Connections", href: routes.connections, icon: Handshake, section: routes.connections },
   { title: "Atlas", href: routes.research, icon: SocratesNavIcon, section: routes.research },
@@ -67,7 +67,7 @@ export function PlaygroundWorkspace({
   ]
   const current = pages.find(({ href }) => pathname === href)
     ?? (pathname.startsWith("/founder/testers/") ? { title: "Tester profile", section: routes.connections } : pages[0])
-  const primary = founder ? founderPages.filter(page => page.href === page.section) : testerPages
+  const primary = founder ? founderPages.filter(({ href, section }) => href === section) : testerPages
   const studio = pathname === routes.sandbox || pathname === routes.pilots
   const [shortcut, setShortcut] = useState("Ctrl K")
   const mainId = demo ? "founder-demo-main" : "playground-main"
