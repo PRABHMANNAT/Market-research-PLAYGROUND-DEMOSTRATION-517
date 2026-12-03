@@ -136,7 +136,7 @@ export function PlaygroundWorkspace({
             </Dialog>
             {productPicker}
             <Popover>
-              <PopoverTrigger asChild><button type="button" className={styles.notificationButton} aria-label="Notifications"><Bell size={19}/></button></PopoverTrigger>
+              <PopoverTrigger asChild><button type="button" className={styles.notificationButton} aria-label="Notifications"><Bell size={19} strokeWidth={1.65}/></button></PopoverTrigger>
               <PopoverContent align="end" className={styles.notifications}><strong>Notifications</strong><p>No new notifications.</p></PopoverContent>
             </Popover>
           </div>

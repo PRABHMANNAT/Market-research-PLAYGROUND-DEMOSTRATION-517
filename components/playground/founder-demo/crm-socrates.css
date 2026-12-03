@@ -144,3 +144,22 @@
 .pg-socrates .pg-product-context {border:1px solid transparent;color:#9aa497;transition:background .18s,color .18s,border-color .18s}
 .pg-socrates .pg-product-context[aria-pressed="true"] {background:#e9f3d3;border-color:#d3e6b3;color:#436332}
 .pg-socrates .pg-product-context:hover {background:#f1f5e9;color:#436332}
+
+/* Atlas workspace controls */
+.pg-socrates {color:#252c25}
+.pg-socrates-header h1 {letter-spacing:-.045em}
+.pg-socrates-welcome-mark {background:#eff5e4;border-color:#d6e5c4;box-shadow:inset 0 1px 0 #fff,0 3px 8px #29451c0d}
+.pg-socrates-welcome-mark:hover {border-color:#aec990}
+.pg-socrates-prompts button {border-color:#dce4d8;background:#fff;box-shadow:0 1px 2px #25392608;transition:transform .18s,border-color .18s,box-shadow .18s}
+.pg-socrates-prompts button:hover {border-color:#aec49d;box-shadow:0 5px 16px #2539260d;transform:translateY(-2px)}
+.pg-socrates-prompts button[aria-pressed=true] {background:#f2f7e8;border-color:#9dbd78}
+.pg-socrates-prompts button>span {background:#edf3e7;color:#516e49;border:1px solid #e2ebdd}
+.pg-socrates-prompts button>span.is-sand,.pg-socrates-prompts button>span.is-sage,.pg-socrates-prompts button>span.is-blue {background:#edf3e7;color:#516e49}
+.pg-socrates-prompt-copy strong {font-weight:600;letter-spacing:-.01em}
+.pg-socrates-prompt-copy small {color:#67766a}
+.pg-socrates-composer {border-color:#d8e2d2;box-shadow:0 5px 20px #263c260c}
+.pg-socrates .pg-product-context {border-radius:9px;padding:7px 10px;gap:7px;font-weight:560}
+.pg-socrates .pg-product-context[aria-pressed=true] {background:#ecf5e0;border-color:#d4e5c5;color:#45633c}
+.pg-context-indicator {width:6px;height:6px;border-radius:50%;background:#b6c0b1}
+.pg-product-context[aria-pressed=true] .pg-context-indicator {background:#718e54}
+@media(prefers-reduced-motion:reduce){.pg-socrates-prompts button {transition:none}}
